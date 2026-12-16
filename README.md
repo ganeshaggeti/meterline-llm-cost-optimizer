@@ -1,27 +1,36 @@
 # Meterline — LLM Cost Optimizer
 
-A Next.js and TypeScript prototype for estimating LLM workload costs and comparing model routing, batch, cache and committed-capacity scenarios.
+Meterline is a Next.js and TypeScript prototype that estimates LLM workload spend and compares model-routing, caching, batching and committed-capacity scenarios. It includes structured AI-assisted intake with manual fallback, deterministic calculations, shareable reports and lead capture. It is an assignment prototype: catalogue prices are illustrative, model tiers are heuristic, and estimates are not guaranteed savings.
 
-> This is an assignment prototype, not a production billing product. Prices are illustrative assumptions, not a live quote. Model-tier matching is heuristic, not a quality guarantee.
+> **Live demo:** https://meterline-llm-cost-optimizer-lilac.vercel.app/
 
-## Live demo
+## Screenshots and demo evidence
 
-https://meterline-llm-cost-optimizer-lilac.vercel.app/
+The production browser-capture workflow stores desktop and mobile screenshots plus a browser recording as a downloadable GitHub Actions artifact. The recording currently demonstrates page scrolling, not a complete end-to-end user journey; a narrated demo video and inline, permanently hosted screenshots are still outstanding.
 
-Production deployment was confirmed **Ready** on 2026-12-16; the latest commit also received a successful Vercel deployment check.
+- [Production browser evidence workflow and artifact](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275)
+- [Demo video production script and shot list](DEMO_VIDEO_SCRIPT.md)
+- [Latest CI run #154 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49779260741)
+- [Latest Lighthouse audit #71 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49779260812)
 
 ## Implemented
 
 - Multiple workload lines with provider, model, volume, token, task, quality, cache-share and batch-share inputs.
 - Browser-local workload persistence.
-- Deterministic cost calculator with model alternatives and an explanatory savings-lever chart.
-- Optional server-side AI intake with Zod schema validation and manual-entry fallback.
-- Public reports persisted through Supabase; the server recalculates cost figures from validated workload lines.
-- Lead persistence and transactional confirmation email using Supabase and Resend, with optional company, role and monthly-spend qualification fields.
-- Supabase-backed per-IP request limits and an atomic daily AI budget reservation.
-- Supabase-backed catalogue price-alert subscriptions with a daily authenticated Vercel Cron check (catalogue changes only, not live provider feeds).
-- Playwright production screenshot/video capture workflow; downloadable evidence is attached to its GitHub Actions run.
-- Vitest cases, GitHub Actions CI and technical/business documentation.
+- Deterministic cost calculator with eligible model alternatives, explanations and savings-lever chart.
+- Separate 50/50 split-routing scenario for eligible cheapest-that-works workloads; it is not silently added to the main optimized estimate.
+- Optional server-side AI intake with Zod validation, bounded requests and manual-entry fallback.
+- Public reports persisted through Supabase; the server validates workload lines and recalculates results.
+- Lead persistence and transactional confirmation email using Supabase and Resend.
+- Supabase-backed per-IP limits and an atomic daily AI budget reservation.
+- Supabase-backed catalogue price-alert subscriptions with an authenticated daily Vercel Cron check. Alerts compare local catalogue snapshots, not live provider feeds.
+- Vitest tests, GitHub Actions CI, Lighthouse workflow and technical/business documentation.
+
+## Verification status
+
+On commit `aac2b1c540a2456f9757e5dfdbc12815b145e1dd`, both [CI #154](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49779260741) and [Lighthouse #71](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49779260812) completed successfully. CI runs lint, TypeScript type-checking, Vitest and the Next.js production build. The Lighthouse workflow completed successfully; refer to the workflow artifact for its measured report rather than assuming the historical score is unchanged.
+
+Manual checks reported by the project owner: AI intake returned editable structured fields; public report creation and display succeeded; lead capture succeeded and a confirmation email arrived; the Vercel production deployment showed Ready. These are owner-reported checks, not automated integration tests.
 
 ## Deployment configuration
 
@@ -31,41 +40,26 @@ The deployed application uses these server-side environment variables:
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only; never use a `NEXT_PUBLIC_` prefix.
 - `OPENAI_API_KEY` — required for AI workload extraction.
 - `RESEND_API_KEY` — required for confirmation email.
-- `LEAD_FROM_EMAIL` — optional sender override. The current test deployment successfully sent using Resend's `onboarding@resend.dev` sender.
-- `CRON_SECRET` — required to authorize Vercel's scheduled price-alert check; set it as a secret environment variable and redeploy.
+- `LEAD_FROM_EMAIL` — optional sender override.
+- `CRON_SECRET` — required to authorize the scheduled price-alert check.
 
 To reproduce the setup, create a Supabase project, run `supabase/schema.sql` and then `supabase/price-alerts.sql` in its SQL Editor, configure the environment variables in Vercel, and redeploy. Vercel Cron runs `/api/cron/price-alerts` daily at 09:00 UTC. Never commit or paste secrets into source files, issues or chat.
 
-## Verification status (2026-12-16)
-
-Confirmed in the deployed application by the project owner:
-- AI workload extraction returned structured, editable workload fields.
-- Supabase schema and required RPC functions were installed; public report creation succeeded and a generated report URL opened.
-- Lead capture succeeded and the Meterline confirmation email arrived in the inbox.
-- Latest Vercel production deployment showed **Ready**.
-
-Confirmed in GitHub Actions:
-- [Latest CI run #138](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49774792662) completed successfully. Its `verify` job passed `npm install`, `npm run typecheck`, `npm run test` and `npm run build`.
-- [Latest Lighthouse audit #55](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49774792672) completed successfully against production.
-
-These checks do not establish invoice-level savings, provider-side spending limits, or concurrency behavior at the budget ceiling. The three-run production Lighthouse mobile audit recorded Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96 and SEO 100/100/100. See [TESTS.md](TESTS.md).
-
 ## Budget and abuse controls
 
-The intake endpoint reserves $0.50 from a UTC-day ledger before each AI call and allows at most ten intake calls/day per hashed client IP. The atomic database reservation caps application-authorized intake at $5/day across app instances; failed or abandoned calls consume their reservation until the next UTC day. This is a conservative application-side reservation ceiling, not reconciliation against the provider invoice or a hard provider billing limit. Monitor actual provider usage and configure provider-side spending controls as a second layer.
+The intake endpoint reserves $0.50 from a UTC-day ledger before each AI call and allows at most ten intake calls/day per hashed client IP. The atomic database reservation caps application-authorized intake at $5/day across app instances; failed or abandoned calls consume their reservation until the next UTC day. This is an application-side reservation ceiling, not reconciliation against the provider invoice or a provider-enforced billing limit. Monitor actual provider usage and configure provider-side spending controls separately.
 
 Lead capture is limited to five submissions/day per hashed client IP. Configure retention/deletion, backups, monitoring and abuse controls before collecting real customer data.
 
-## Known limitations
+## Known limitations and evidence gaps
 
-- Model prices are illustrative and have not been independently live-verified against every provider's current terms.
-- Model quality tiers are task-tag heuristics; there is no benchmark/evaluation harness or quality guarantee.
-- AI intake currently presents a general review reminder; it does not identify each individual inferred field.
-- Price alerts compare the locally maintained catalogue snapshot when it changes in a later deployment. They do not poll official provider price feeds; do not describe them as live market alerts. The project owner reported applying the migration, configuring `CRON_SECRET`, and successfully saving a test alert. Scheduled notification delivery after a catalogue change has not yet been independently verified.
+- Model prices are illustrative and have not been independently live-verified against every provider's current terms. See [PRICING_SOURCES.md](PRICING_SOURCES.md).
+- Model quality tiers are task-tag heuristics; there is no benchmark/evaluation harness or quality guarantee. See [MODEL_TIERS.md](MODEL_TIERS.md).
+- AI intake presents a general review reminder; it does not identify each inferred field individually.
+- Price alerts compare the locally maintained catalogue snapshot when it changes in a later deployment. They do not poll official provider price feeds. Saving a test alert was reported; scheduled notification delivery after a real catalogue change has not been independently verified.
 - Report-specific Open Graph and Twitter metadata are generated, but link-preview rendering has not been independently checked across social platforms.
-- Lighthouse mobile audit (three production runs): Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96, SEO 100/100/100. See the [Lighthouse workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49774792672).
-- Three production browser evidence files (desktop screenshot, mobile screenshot, and browser recording) were captured by the [production demo workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275); download its `meterline-live-demo-evidence` artifact. The recording demonstrates page scrolling, not a complete end-to-end user journey.
-- The customer interview requirement remains outstanding; no conversations have been represented as real. The assignment's five-distinct-calendar-day commit cadence was not met and cannot be recreated retroactively.
+- The customer interview requirement remains outstanding. [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) contains clearly labelled fictional scenarios and an interview plan, not real interviews.
+- The assignment's five-distinct-calendar-day commit cadence was not met and cannot be recreated retroactively. [BUILD_LOG.md](BUILD_LOG.md) records actual dates only.
 
 ## Run locally
 
@@ -79,20 +73,39 @@ npm run dev
 
 Open http://localhost:3000.
 
+Useful verification commands:
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+```
+
 ## Key decisions
 
 1. Next.js App Router keeps UI and server-side intake in one TypeScript codebase.
 2. Cost calculations are deterministic; the LLM only proposes structured intake fields.
 3. Manual entry works without an AI key.
-4. Batch and cache shares are treated as disjoint to avoid double counting; recommendations do not claim an upgrade as savings when its modeled cost is higher than the current selection.
-5. Assumptions and known limitations are disclosed instead of presenting estimates as guaranteed savings.
+4. Cache and batch request shares are treated as disjoint to avoid double counting; split routing and committed-capacity are separate scenarios.
+5. Assumptions and limitations are disclosed instead of presenting estimates as guaranteed savings.
 
-## Demo and presentation materials
+## Submission documents
 
-- [Demo video production pack](DEMO_VIDEO_SCRIPT.md) contains a 90-second live-product walkthrough script, architecture explainer prompt, synthetic scenario prompt and production safeguards. It is a script pack, not a claim that a rendered AI video exists.
-- [Simulated customer scenarios](SIMULATED_CUSTOMER_SCENARIOS.md) contains three fictional personas for clearly labelled dramatizations. These are not interviews, testimonials or validated customer evidence.
-- [Production browser evidence](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275) contains a desktop screenshot, mobile screenshot and browser recording artifact. The recording demonstrates page scrolling, not a complete end-to-end customer journey.
+- [Architecture and scale plan](ARCHITECTURE.md)
+- [Build log](BUILD_LOG.md)
+- [Retrospective](RETRO.md)
+- [Test plan and verification record](TESTS.md)
+- [Pricing source register](PRICING_SOURCES.md)
+- [Model-tier assumptions](MODEL_TIERS.md)
+- [Intake prompt](PROMPTS.md)
+- [Customer discovery scenarios and interview template](CUSTOMER_CONVERSATIONS.md)
+- [Landing-page copy](LANDING_COPY.md)
+- [Go-to-market plan](GTM.md)
+- [Unit economics](UNIT_ECONOMICS.md)
+- [Product metrics](METRICS.md)
+- [Demo video production pack](DEMO_VIDEO_SCRIPT.md)
 
-## Assignment disclosures
+## Assignment disclosure
 
-ChatGPT was used to assist with code and documentation. The project owner should review the implementation and describe their own verification honestly in the retrospective.
+ChatGPT was used to assist with code and documentation. AI-generated changes were reviewed against CI results, but the project owner should be prepared to explain the design, calculations, trade-offs and remaining limitations.
