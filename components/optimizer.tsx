@@ -4,7 +4,7 @@ import { calculate } from '@/lib/cost-engine';
 import { MODELS } from '@/lib/models';
 import { providers,tasks,qualities,type WorkloadLine } from '@/lib/types';
 const money=(n:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
-const makeLine=():WorkloadLine=>({id:crypto.randomUUID(),provider:'OpenAI',modelId:'gpt-6.2-sol',requestsPerMonth:100000,inputTokens:1200,outputTokens:400,task:'chat',quality:'good enough is fine',repeatedPrefixShare:.3,batchableShare:.2});
+const makeLine=():WorkloadLine=>({id:crypto.randomUUID(),provider:'OpenAI',modelId:'gpt-4.1-mini',requestsPerMonth:100000,inputTokens:1200,outputTokens:400,task:'chat',quality:'good enough is fine',repeatedPrefixShare:.3,batchableShare:.2});
 export function Optimizer(){
  const [lines,setLines]=useState<WorkloadLine[]>([{...makeLine(),id:'line-1'}]);
  useEffect(()=>{try{const saved=localStorage.getItem('meterline-workloads');if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed)&&parsed.length)setLines(parsed);}}catch{/* Keep the default manual line if storage is unavailable. */}},[]);
