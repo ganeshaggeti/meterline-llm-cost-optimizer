@@ -65,7 +65,7 @@ Lead capture is limited to five submissions/day per hashed client IP. Configure 
 - Report-specific Open Graph and Twitter metadata are generated, but link-preview rendering has not been independently checked across social platforms.
 - Lighthouse mobile audit (three production runs): Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96, SEO 100/100/100. See the [Lighthouse workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49762906618).
 - Three production browser evidence files (desktop screenshot, mobile screenshot, and browser recording) were captured by the [production demo workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275); download its `meterline-live-demo-evidence` artifact. The recording demonstrates page scrolling, not a complete end-to-end user journey.
-- The customer interview requirement remains outstanding; no conversations have been represented as real.
+- The customer interview requirement remains outstanding; no conversations have been represented as real. The assignment's five-distinct-calendar-day commit cadence was not met and cannot be recreated retroactively.
 
 ## Run locally
 
