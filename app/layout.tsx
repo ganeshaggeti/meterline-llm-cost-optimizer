@@ -1,0 +1,3 @@
+import type { Metadata } from 'next';import './globals.css';
+export const metadata:Metadata={title:'Meterline — Find the waste in your AI bill',description:'A practical LLM API cost optimizer. Compare models, caching, batch pricing and routing to find defensible savings.',openGraph:{title:'Meterline — Find the waste in your AI bill',description:'See what your LLM workload costs and what it could cost.'}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>;}
