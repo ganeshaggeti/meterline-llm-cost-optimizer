@@ -1,0 +1,35 @@
+import { MODELS, modelById } from './models';
+import type { WorkloadLine } from './types';
+export type LineResult={id:string;currentModel:string;recommendedModel:string;current:number;optimized:number;savings:number;reason:string;options:{name:string;monthly:number}[]};
+const cost=(line:WorkloadLine,model:typeof MODELS[number],useBatch:boolean,useCache:boolean)=>{
+ const input=line.requestsPerMonth*line.inputTokens/1_000_000;
+ const output=line.requestsPerMonth*line.outputTokens/1_000_000;
+ const cacheShare=useCache&&model.cacheSupported?line.repeatedPrefixShare:0;
+ const batchShare=useBatch?line.batchableShare:0;
+ // Disjoint request shares: apply batch to its share, cache to non-batch share only.
+ const normalShare=1-batchShare;
+ const regularInput=input*normalShare*(1-cacheShare)*model.input;
+ const cachedInput=input*normalShare*cacheShare*model.cachedInput;
+ const regularOutput=output*normalShare*model.output;
+ const batchCost=(input*batchShare*model.input+output*batchShare*model.output)*(1-model.batchDiscount);
+ return regularInput+cachedInput+regularOutput+batchCost;
+};
+function candidates(line:WorkloadLine){
+ const current=modelById(line.modelId);
+ const allowed=MODELS.filter(m=>m.tasks.includes(line.task));
+ const eligible=allowed.filter(m=>line.quality==='must stay frontier'?m.tier==='frontier':line.quality==='good enough is fine'?m.tier!=='small':true);
+ return {current,eligible:eligible.length?eligible:allowed};
+}
+export function calculate(lines:WorkloadLine[]){
+ const results:LineResult[]=lines.map(line=>{
+  const {current,eligible}=candidates(line);
+  const currentCost=cost(line,current,false,false);
+  const ranked=eligible.map(m=>({model:m,monthly:cost(line,m,true,true)})).sort((a,b)=>a.monthly-b.monthly);
+  const best=ranked[0]??{model:current,monthly:currentCost};
+  const savings=Math.max(0,currentCost-best.monthly);
+  return {id:line.id,currentModel:current.name,recommendedModel:best.model.name,current:currentCost,optimized:best.monthly,savings,reason:best.model.id===current.id?'Keep current model; apply eligible caching and batch discounts.':`Route this workload to ${best.model.name}; it fits the selected quality tier and has a lower estimated unit cost.`,options:ranked.slice(0,3).map(x=>({name:x.model.name,monthly:x.monthly}))};
+ });
+ const current=results.reduce((s,r)=>s+r.current,0),optimized=results.reduce((s,r)=>s+r.optimized,0);
+ const capacityEligible=optimized>0?optimized*.8:0;
+ return {current,optimized,withMeterline:capacityEligible,savings:Math.max(0,current-capacityEligible),annualSavings:Math.max(0,current-capacityEligible)*12,lines:results,levers:{modelAndRouting:Math.max(0,current-optimized),committedCapacity:Math.max(0,optimized-capacityEligible)}};
+}
