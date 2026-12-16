@@ -10,7 +10,7 @@
 
 ## Automated test files
 
-### `tests/cost-engine.test.ts` — 22 cost-engine cases
+### `tests/cost-engine.test.ts` — 25 cost-engine cases
 
 The suite covers positive baseline spend; zero-request and zero-token boundaries; non-negative savings; request-volume scaling; multi-line aggregation; disjoint cache/batch shares and no double counting; a maximum of three alternatives; provider/model mismatch; request and token ceilings; annualization; separation of committed-capacity savings; empty workloads; frontier-only filtering; provider/tier warnings; selected-model quality conflicts; cache savings without model changes; split-routing eligibility and 50/50 assumptions; frontier-only split prevention; and retaining the baseline when no eligible candidate is cheaper.
 
@@ -18,7 +18,7 @@ The suite covers positive baseline spend; zero-request and zero-token boundaries
 
 The suite covers valid workload data, unknown providers, provider/model mismatch, invalid batch shares and zero requests. These are schema tests; they do not call the live OpenAI API.
 
-**Total: 27 automated unit/schema cases across two test files.** This is not a claim of 27 end-to-end tests or a formal code-coverage percentage.
+**Total: 30 automated unit/schema cases across two test files.** This is not a claim of 27 end-to-end tests or a formal code-coverage percentage.
 
 ## Latest verified GitHub Actions
 
