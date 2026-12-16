@@ -17,7 +17,7 @@ Production deployment was confirmed **Ready** on 2026-12-16.
 - Deterministic cost calculator with model alternatives and an explanatory savings-lever chart.
 - Optional server-side AI intake with Zod schema validation and manual-entry fallback.
 - Public reports persisted through Supabase; the server recalculates cost figures from validated workload lines.
-- Lead persistence and transactional confirmation email using Supabase and Resend.
+- Lead persistence and transactional confirmation email using Supabase and Resend, with optional company, role and monthly-spend qualification fields.
 - Supabase-backed per-IP request limits and an atomic daily AI budget reservation.
 - Vitest cases, GitHub Actions CI and technical/business documentation.
 
