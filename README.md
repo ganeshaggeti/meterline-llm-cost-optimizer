@@ -86,9 +86,11 @@ Open http://localhost:3000.
 4. Batch and cache shares are treated as disjoint to avoid double counting; recommendations do not claim an upgrade as savings when its modeled cost is higher than the current selection.
 5. Assumptions and known limitations are disclosed instead of presenting estimates as guaranteed savings.
 
-## Screenshots and demo
+## Demo and presentation materials
 
-Add three genuine screenshots (workload form, results/recommendations, and shared report) plus a short recording of the live flow. Capture them from the deployed app after testing. Do not add mock screenshots or claim untested flows work.
+- [Demo video production pack](DEMO_VIDEO_SCRIPT.md) contains a 90-second live-product walkthrough script, architecture explainer prompt, synthetic scenario prompt and production safeguards. It is a script pack, not a claim that a rendered AI video exists.
+- [Simulated customer scenarios](SIMULATED_CUSTOMER_SCENARIOS.md) contains three fictional personas for clearly labelled dramatizations. These are not interviews, testimonials or validated customer evidence.
+- [Production browser evidence](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275) contains a desktop screenshot, mobile screenshot and browser recording artifact. The recording demonstrates page scrolling, not a complete end-to-end customer journey.
 
 ## Assignment disclosures
 
