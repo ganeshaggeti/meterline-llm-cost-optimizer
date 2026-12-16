@@ -22,3 +22,10 @@ This log records work that actually happened. Do not backdate entries or invent 
 
 - Work completed: added a demo-video production pack with a narrated product walkthrough, architecture explainer prompt, synthetic-scenario prompt and production safeguards; added three explicitly fictional customer scenarios for use only in labelled dramatizations; linked both documents from the README.
 - Evidence boundary: no rendered AI video or genuine customer interview is claimed by these documents. Existing Playwright artifacts are browser captures, not AI-generated testimonials.
+
+
+## 2026-12-16 — Final production workflow verification
+
+- Work completed: checked the latest GitHub Actions results associated with the final application commit and refreshed the README and test record to point to those runs.
+- Verification: CI run #120 completed successfully; its verify job passed dependency installation, TypeScript typecheck, Vitest tests and Next.js production build. Lighthouse audit run #37 completed successfully against the production deployment. The project owner also confirmed the Vercel deployment check was successful.
+- Evidence boundary: a successful Lighthouse workflow does not by itself establish a new score unless the report is inspected. The earlier documented three-run scores remain separately identified. Real customer interviews, scheduled price-alert email delivery, provider-price verification and the five-distinct-calendar-day commit requirement remain outstanding.
