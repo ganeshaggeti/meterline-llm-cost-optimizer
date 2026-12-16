@@ -56,6 +56,44 @@ begin
 end;
 $$;
 
+-- Daily UTC budget reservations are atomic across concurrent server instances.
+-- Amounts are integer USD micros: $0.50/request and $5.00/day.
+create table if not exists public.ai_daily_budget(
+ budget_day date primary key,
+ reserved_micros bigint not null check(reserved_micros >= 0),
+ updated_at timestamptz not null default now()
+);
+alter table public.ai_daily_budget enable row level security;
+
+create or replace function public.reserve_ai_daily_budget(
+ p_reservation_micros bigint,
+ p_daily_limit_micros bigint
+) returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+ v_reserved bigint;
+ v_today date := (now() at time zone 'utc')::date;
+begin
+ if p_reservation_micros <= 0 or p_daily_limit_micros <= 0
+    or p_reservation_micros > p_daily_limit_micros then
+  return false;
+ end if;
+ insert into public.ai_daily_budget(budget_day,reserved_micros)
+ values(v_today,p_reservation_micros)
+ on conflict(budget_day) do update
+ set reserved_micros=public.ai_daily_budget.reserved_micros + excluded.reserved_micros,
+     updated_at=now()
+ where public.ai_daily_budget.reserved_micros + excluded.reserved_micros <= p_daily_limit_micros
+ returning reserved_micros into v_reserved;
+ return found;
+end;
+$$;
+
 revoke all on function public.consume_api_limit(text,integer,integer) from public, anon, authenticated;
 grant execute on function public.consume_api_limit(text,integer,integer) to service_role;
+revoke all on function public.reserve_ai_daily_budget(bigint,bigint) from public, anon, authenticated;
+grant execute on function public.reserve_ai_daily_budget(bigint,bigint) to service_role;
 -- No public table policies: service-role access is server-side only.
