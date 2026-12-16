@@ -3,31 +3,31 @@
 **Review date:** 2026-12-16  
 **Application data status:** illustrative, not a live quote and not a verified current price catalogue.
 
-The application values in `lib/models.ts` are static USD-per-million-token scenario inputs. The links below are the official provider documentation pages to use for verification; listing a source does not mean every value in the app has been reconciled to it. Model IDs, availability, price tiers, cache rates, batch eligibility, regions, context-length surcharges and effective dates must be checked before a production estimate is relied on.
+The application values in `lib/models.ts` are static USD-per-million-token scenario inputs. I checked the official provider documentation linked below on the review date. The check identified material catalogue drift; it does **not** mean the app's stored prices have been reconciled. Keep the app's estimates visibly labelled illustrative until the code catalogue is migrated and tested against exact provider SKUs.
 
-## Official provider references
+## Official provider references and audit result
 
-| Provider | Official source | What must be verified |
+| Provider | Official source | Review finding and required action |
 |---|---|---|
-| OpenAI | https://developers.openai.com/api/docs/pricing and https://developers.openai.com/api/docs/models | Exact model ID, standard/cached input/output rates, batch rates, model status and deprecation. The current official catalogue marks GPT-4.1 family entries as deprecated/shut down; the app's GPT-4.1 family should therefore be treated as a legacy illustration, not a production recommendation. |
-| Anthropic | https://platform.claude.com/docs/en/about-claude/pricing | Exact Claude model version, input/output, cache read/write, batch discount, long-context and regional pricing. |
-| Google Gemini | https://ai.google.dev/gemini-api/docs/pricing | Exact Gemini model version, prompt/cached input, output, batch and context-size pricing. |
-| Mistral | https://docs.mistral.ai/inference/pricing | Exact model/version, standard and cached rates, availability, and any batch support. Current catalogue names may differ from the simplified legacy names in this prototype. |
-| DeepSeek | https://api-docs.deepseek.com/quick_start/pricing/ | Exact current model alias, cache-hit/miss rates, output rates and time-dependent pricing windows. Do not assume legacy aliases remain available. |
-| Groq | https://console.groq.com/docs/models and https://console.groq.com/docs/pricing | Exact hosted model ID, production/deprecation status, and account-specific price. The current model catalogue may show “Contact Sales” rather than a public per-token price for some hosted models. |
+| OpenAI | [API pricing](https://developers.openai.com/api/docs/pricing) · [Models](https://developers.openai.com/api/docs/models) | The published pricing page lists current GPT-5.x model entries and marks GPT-4.1 family entries deprecated. The app's GPT-4.1, mini and nano rows are legacy examples; replace them with pinned currently supported model IDs before calling estimates current. |
+| Anthropic | [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing) · [Model overview](https://platform.claude.com/docs/en/about-claude/models/overview) | The rate card distinguishes model-version input/output, cache writes and reads, batch rates and long-context conditions. Generic “Sonnet” and “Haiku” labels are insufficient. Pin exact version IDs and model-specific cache/batch rules. |
+| Google Gemini | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) · [Models](https://ai.google.dev/gemini-api/docs/models) · [Vertex AI pricing](https://cloud.google.com/model-garden/pricing) | The app's generic Pro/Flash/Flash-Lite names do not pin exact SKUs. Gemini API and Vertex AI are separate billing surfaces; do not mix their rate cards. Verify the chosen endpoint, region, context thresholds, cached input, batch and effective dates. |
+| Mistral | [Inference pricing](https://docs.mistral.ai/inference/pricing) · [Models](https://docs.mistral.ai/getting-started/models/) | Current rate card uses versioned names (including newer Large/Small/Ministral families) and exposes model-specific cached rates. The app's generic/older labels need migration to exact supported IDs and rates. |
+| DeepSeek | [Official API pricing](https://api-docs.deepseek.com/quick_start/pricing/) · [API docs](https://api-docs.deepseek.com/) | Current docs list `deepseek-flash` and `deepseek-v4-pro`, with peak/off-peak input, cache-hit and output prices. Legacy `deepseek-chat` and `deepseek-reasoner` are no longer current model names. The app's old rows and small placeholder must not be presented as current API products. |
+| Groq | [Supported models](https://console.groq.com/docs/models) · [Pricing](https://console.groq.com/docs/pricing) | The current production list shows Llama 3.1 8B and Llama 3.3 70B with “Contact Sales” pricing, while other hosted models have public rates. Do not invent per-token prices for sales-led entries; use a currently priced model ID or mark the rate unavailable. |
 
-## Catalogue audit notes
+## Material model/catalogue findings
 
-- OpenAI: the app currently contains GPT-4.1, GPT-4.1 mini and GPT-4.1 nano with historical list-price assumptions. The current official model pages mark this family deprecated or shut down. These entries are not suitable to present as current production choices without replacement and a code/data migration.
-- Anthropic: the app uses generic Sonnet and Haiku labels. These are not pinned model-version IDs; do not infer current availability or exact price from the generic family names.
-- Google: the app uses simplified Pro, Flash and Flash-Lite labels. Pin the exact current model IDs and verify the current rate card before use.
-- Mistral: the app uses simplified Large, Small and Ministral labels. Verify the precise current model version; provider catalogue naming and available rates can change.
-- DeepSeek: the app uses legacy-style Reasoner/Chat labels plus an explicitly illustrative small placeholder. The small placeholder is not a verified API product and must not be recommended as available.
-- Groq: the app uses Llama 3.3 70B and Llama 3.1 8B. Verify that the exact IDs are production-supported and that a public per-token rate exists for the user's account; otherwise mark the rate unavailable rather than inventing one.
+- **OpenAI:** the current official page marks GPT-4.1, GPT-4.1 mini and GPT-4o family entries deprecated. The app's GPT-4.1 rows are historical examples, not a current production recommendation.
+- **Anthropic:** cache economics are not just a single discounted input rate. Cache writes have separate multipliers and durations; batch pricing and long-context rules also vary by model.
+- **Google:** Vertex AI rate cards can differ by endpoint, region, input size and processing mode. A Vertex price cannot be copied into a Gemini Developer API estimate without confirming the billing surface.
+- **Mistral:** current exact model names and cache rates differ from the app's simplified family labels.
+- **DeepSeek:** current official model names are `deepseek-flash` and `deepseek-v4-pro`; the API pricing table includes time-of-day price bands and cache hits. Legacy app labels should be removed or clearly marked retired.
+- **Groq:** model availability does not imply a public price. The current production catalogue marks some older Llama hosted models as Contact Sales.
 
 ## Calculation assumptions that are not provider quotes
 
-The calculator currently uses a simplified 50% batch discount where a model's static `batchDiscount` is 0.5, and a static cached-input rate where `cacheSupported` is true. These are prototype assumptions. Provider batch discounts and prompt-cache economics are not interchangeable across providers or models. The app does not model cache-write fees, cache TTL, minimum prefix length, cache hit rates, request-level batch eligibility, long-context surcharges, peak/off-peak pricing or regional premiums.
+The calculator currently uses a simplified 50% batch discount where a model's static `batchDiscount` is 0.5, and a static cached-input rate where `cacheSupported` is true. These are prototype assumptions, not a provider-by-provider implementation. The app does not model all cache-write fees, cache TTLs, minimum prefix lengths, request-level batch eligibility, long-context surcharges, peak/off-peak pricing, region premiums or endpoint differences.
 
 The 20% committed-capacity reduction is a hypothetical Meterline scenario. It is not a provider price, negotiated agreement, guaranteed discount or realized saving.
 
@@ -37,9 +37,9 @@ Before describing a catalogue revision as verified:
 
 1. Pin an exact provider model ID and version for every selectable model.
 2. Record standard input, output, cache-read/cache-write and batch rates separately where applicable.
-3. Record the source URL, currency, region, date/time checked and any eligibility conditions beside each model entry.
+3. Record endpoint, region, currency, effective date/time, source URL and eligibility conditions beside each model entry.
 4. Remove retired or unavailable model IDs; do not replace a missing price with an estimate.
-5. Add tests for rate-card changes and calculate sample invoices by hand.
+5. Add tests for rate-card changes, peak/off-peak boundaries and sample invoices calculated by hand.
 6. Update the UI's price-source timestamp and disclose any model with an unavailable rate.
 
 Until this gate is met, the application is an educational cost-scenario prototype. Its results must not be used as an invoice forecast or production migration approval.
