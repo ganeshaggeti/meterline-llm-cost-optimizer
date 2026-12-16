@@ -1,3 +1,5 @@
+> **Status:** This document describes business-model hypotheses and cost categories. It contains no actual customer revenue, supplier discount, measured margin or validated willingness-to-pay data.
+
 # Unit economics
 
 ## Revenue model hypotheses
