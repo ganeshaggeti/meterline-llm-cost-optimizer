@@ -1,6 +1,6 @@
 import { MODELS, modelById } from './models';
 import type { WorkloadLine } from './types';
-export type LineResult={id:string;currentModel:string;recommendedModel:string;current:number;optimized:number;savings:number;reason:string;options:{name:string;monthly:number}[]};
+export type LineResult={id:string;currentModel:string;recommendedModel:string;current:number;optimized:number;savings:number;reason:string;qualityWarning:string|null;options:{name:string;monthly:number}[]};
 const cost=(line:WorkloadLine,model:typeof MODELS[number],useBatch:boolean,useCache:boolean)=>{
  const input=line.requestsPerMonth*line.inputTokens/1_000_000;
  const output=line.requestsPerMonth*line.outputTokens/1_000_000;
@@ -38,7 +38,15 @@ export function calculate(lines:WorkloadLine[]){
    : best.model.id===current.id
     ? 'No cheaper eligible model was found. Keep the selected model; no model-routing savings are assumed.'
     : `Route this workload to ${best.model.name}; it matches the selected task and quality tier in this heuristic catalogue.`;
-  return {id:line.id,currentModel:current.name,recommendedModel:best.model.name,current:currentCost,optimized:best.monthly,savings,reason,options:ranked.slice(0,3).map(x=>({name:x.model.name,monthly:x.monthly}))};
+  const currentMeetsSelection=eligible.some(m=>m.id===current.id);
+  const crossesProvider=best.model.provider!==current.provider;
+  const downgradesTier=best.model.tier==='small'&&current.tier!=='small'||best.model.tier==='mid'&&current.tier==='frontier';
+  const qualityWarning=!currentMeetsSelection
+   ? `The selected ${current.name} model does not match the chosen task/quality filter in this catalogue. Confirm the requirement and validate quality before relying on this estimate.`
+   : best.model.id!==current.id&&(crossesProvider||downgradesTier)
+    ? `This recommendation changes provider or model tier (${current.tier} → ${best.model.tier}). Similar quality is not verified; benchmark representative prompts and review latency, reliability and safety before switching.`
+    : null;
+  return {id:line.id,currentModel:current.name,recommendedModel:best.model.name,current:currentCost,optimized:best.monthly,savings,reason,qualityWarning,options:ranked.slice(0,3).map(x=>({name:x.model.name,monthly:x.monthly}))};
  });
  const current=results.reduce((s,r)=>s+r.current,0),optimized=results.reduce((s,r)=>s+r.optimized,0);
  const capacityEligible=optimized>0?optimized*.8:0;
