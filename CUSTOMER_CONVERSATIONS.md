@@ -1,97 +1,82 @@
-# Customer discovery scenarios — simulated, not real interviews
+# Customer discovery — simulated examples and real validation protocol
 
-> **Disclosure for reviewers:** The three profiles below are fictional composite scenarios created to demonstrate how Meterline's discovery process could be documented. The people, organizations, spend bands and dialogue are invented. No interviews took place, the statements are not customer quotations, and these scenarios are not evidence of demand or product-market fit. They must not be described as completed customer interviews.
+> **Evidence disclosure:** The three profiles below are fictional composite scenarios. The people, companies, spend ranges and dialogue are invented. No interviews took place. These are not customer quotations, testimonials, completed interviews or evidence of demand.
 
-These scenarios reflect plausible roles and questions for a workload-level LLM cost tool. Their purpose is to make the hypotheses concrete and show what should be validated in real conversations.
+The assignment requires three real conversations with people who personally pay for or manage LLM API usage. This document preserves the simulated examples for hypothesis generation and adds a protocol for collecting valid evidence. The requirement remains incomplete until actual conversations occur.
 
-## Scenario 1 — founder at a small SaaS company
+## Simulated scenarios — not interview findings
 
-- **Fictional participant:** Ananya Rao
-- **Role / company:** Co-founder and product engineer at a hypothetical early-stage SaaS company, “DeskPilot”.
-- **Relationship to spend:** Assumed to review the monthly API invoice and approve engineering spend.
-- **Illustrative monthly API spend:** $600–$900 (invented scenario; not measured or reported).
-- **Interview status:** Simulated case study only. No interview, date or duration.
-- **Illustrative dialogue (written for this scenario; not verbatim):**
-  - “The invoice tells me what we spent, but I still have to dig through our features to understand what caused the increase.”
-  - “I would consider a lower-cost model for simple classification, but not if it makes support replies noticeably worse.”
-  - “A report I can send to the engineer who owns that workflow would make the review easier.”
-- **Hypothetical learning:** The founder's first problem is attribution by workload, not simply finding the lowest token price.
-- **Product implication to validate:** Make workload-level costs and the assumptions behind each recommendation easy to inspect and share.
-- **Open validation question:** Can the team export usage by feature, or would it need to estimate the workload manually?
+- **Ananya Rao / DeskPilot:** fictional co-founder; invented $600–$900/month spend; hypothesis that workload-level attribution matters. No interview occurred.
+- **Rohan Mehta / OrbitDesk:** fictional engineering manager; invented $2,500–$4,000/month spend; hypothesis that evaluation and rollback risk block model changes. No interview occurred.
+- **Meera Iyer / CloudHarbor:** fictional platform engineer; invented $6,000–$9,000/month spend; hypothesis that price freshness and cache/batch eligibility determine trust. No interview occurred.
 
-## Scenario 2 — engineering manager at a growth-stage product team
+The illustrative dialogue in earlier scenario notes is invented prose, not verbatim quotation. Do not attribute it to a real person.
 
-- **Fictional participant:** Rohan Mehta
-- **Role / company:** Engineering manager at a hypothetical Series A/B product company, “OrbitDesk”.
-- **Relationship to spend:** Assumed to influence model selection and approve production changes; finance or a founder may own payment.
-- **Illustrative monthly API spend:** $2,500–$4,000 (invented scenario; not measured or reported).
-- **Interview status:** Simulated case study only. No interview, date or duration.
-- **Illustrative dialogue (written for this scenario; not verbatim):**
-  - “A cheaper model is not a saving if the team spends the next sprint fixing lower-quality outputs.”
-  - “Before switching anything, I need a small evaluation set and a rollback plan.”
-  - “Latency and failure rates are part of the cost decision for us.”
-- **Hypothetical learning:** The main adoption barrier may be operational risk and the effort required to prove quality, rather than lack of awareness of cheaper models.
-- **Product implication to validate:** Show quality-tier caveats beside recommendations and make clear that estimates are not proof of equivalent output quality. A future release could attach evaluation results and staged-rollout checks.
-- **Open validation question:** What minimum benchmark evidence would this team require before testing a cheaper model in production?
+## Who qualifies?
 
-## Scenario 3 — platform engineer supporting several AI workloads
+A participant qualifies only if they can describe first-hand responsibility for paying/approving an LLM API invoice, owning an engineering budget that includes LLM spend, operating the provider account and reviewing usage, or making/approving routing, caching or batching decisions. A person who only uses ChatGPT or free AI tools does not qualify. Record whether they pay, manage, approve or influence spend.
 
-- **Fictional participant:** Meera Iyer
-- **Role / company:** Platform engineer at a hypothetical mid-sized AI-enabled services company, “CloudHarbor”.
-- **Relationship to spend:** Assumed to monitor usage and advise the budget owner; not necessarily the person who pays the invoice.
-- **Illustrative monthly API spend:** $6,000–$9,000 (invented scenario; not measured or reported).
-- **Interview status:** Simulated case study only. No interview, date or duration.
-- **Illustrative dialogue (written for this scenario; not verbatim):**
-  - “We reuse a lot of system context, but the cache benefit depends on the provider's rules and the shape of our traffic.”
-  - “I would want to see which requests are eligible before treating a cache percentage as a saving.”
-  - “If the model prices are not dated, I cannot tell whether the comparison is still useful.”
-- **Hypothetical learning:** Pricing freshness and eligibility assumptions are essential for trust; a generic cache or batch discount can overstate the opportunity.
-- **Product implication to validate:** Display dated provider-specific rates and explain which portion of traffic the calculator assumes is eligible for caching or batching.
-- **Open validation question:** Which provider usage exports and pricing fields would make a first estimate credible to this team?
+## Recruiting protocol
 
-## Cross-scenario hypotheses — not findings
+Prioritize technical founders, platform/AI infrastructure leads and engineering managers at seed-to-Series-B B2B SaaS companies using production LLM APIs. Use warm introductions, relevant engineering communities, alumni/professional networks and individually written outreach. Do not scrape personal contact details, spam communities or imply endorsement.
 
-1. Teams need to understand spend by workload or feature, not only by provider invoice total.
-2. A cheaper model recommendation is useful only when quality, latency and reliability risks are visible.
-3. Cache and batch estimates need provider-specific eligibility rules and dated source prices.
-4. A shareable report may help engineering and budget owners review the same assumptions.
+### Outreach message
 
-These are product hypotheses derived from the fictional scenarios, not conclusions from customer research. They should be prioritized only after real discovery.
+Hi — I'm building Meterline, a prototype that estimates LLM API workload costs and compares model-routing, caching and batching scenarios. I'm trying to understand how teams actually monitor and reduce LLM spend. Would you be open to a 10–15 minute conversation about your workflow? I don't need account access, API keys, prompts or confidential invoices. I can anonymize your notes, and I won't quote you without permission.
 
-## Real discovery plan
+## Neutral interview script (10–15 minutes)
 
-Before claiming customer validation, speak with at least three people who personally pay or manage LLM API bills. Aim for 10–15 minutes per conversation. Do not ask for API keys, raw prompts, confidential invoices or other sensitive account data. Ask permission before recording or quoting anything.
+1. Describe the product/workflow where your team uses LLM APIs.
+2. What is your role in the provider account and bill: payer, budget owner, operator, approver or influencer?
+3. What spend range are you comfortable sharing? “Prefer not to say” is acceptable.
+4. Walk me through the last time you investigated an unexpected increase in API spend.
+5. How do you attribute usage to features, customers or workloads today?
+6. What have you tried: smaller models, routing, prompt caching, batch processing, quotas or negotiated capacity?
+7. What happened after that change? What evidence did you use?
+8. What would make you reject a lower-cost model recommendation?
+9. Which pricing details are hardest to verify: model ID, cache reads/writes, batch, context, region, peak/off-peak or contract?
+10. What tools or spreadsheets do you use today? What do you dislike about them?
+11. If a report showed modeled savings, what would you do next?
+12. What is one thing Meterline should change to fit your workflow?
+13. May I quote a sentence anonymously? May I record audio? Ask separately and respect “no”.
 
-### Suggested outreach message
+Avoid leading questions such as “Would this save you money?” Ask about past behavior, concrete examples and existing workarounds.
 
-Hi! I'm building Meterline, a small tool that estimates LLM API workload costs and compares possible model-routing, caching and batching options. Could I ask you a few questions about how you monitor and manage LLM/API spend? It would take around 10–15 minutes. I won't need access to your account or confidential billing data, and I can keep your details anonymous.
+## Evidence and consent rules
 
-### Interview questions
+- Ask permission before recording, quoting or naming a person/company.
+- Quote only exact words captured with permission. Never reconstruct quotes from memory.
+- If recording is declined, take notes and label them notes, not verbatim transcript.
+- Do not request API keys, raw prompts, customer data or unredacted invoices.
+- Spend ranges must be participant-provided; “not disclosed” is valid.
+- Keep contact details separate from research notes and delete them when no longer needed.
+- A conversation is not a testimonial. Obtain separate permission for public endorsement.
+- Do not count a participant unless they meet the first-hand spend-responsibility criteria.
 
-1. What product or workflow uses LLM APIs, and what is your role in managing that usage?
-2. Do you personally pay the bill, manage the budget, or influence the person who approves it?
-3. What monthly spend range are you comfortable sharing?
-4. How do you identify which feature or workload caused a spend increase?
-5. Have you tried changing models, caching, batching or negotiating capacity? What happened?
-6. What would make you reject a cheaper model recommendation?
-7. What evidence would you need before approving a production change?
-8. What would you do after seeing a modeled saving?
-9. What is the most frustrating part of managing these costs?
-10. May I quote a sentence anonymously in my assignment notes?
+## Actual interview record template — duplicate per participant
 
-### Record template for actual interviews
-
-- Participant name/initials (with permission):
+- Participant code (P01; initials only with permission):
 - Role and company stage:
-- Personally pays/manages API bill?:
-- Participant-provided monthly spend range:
-- Actual interview date and duration:
-- Three direct quotes (verbatim, with permission):
+- Product/workflow using LLM APIs:
+- Spend responsibility: payer / budget owner / operator / approver / influencer:
+- Participant-provided monthly spend range (or “not disclosed”):
+- Interview date and duration:
+- Recording consent: yes/no; quote consent: yes/no:
+- Notes status: verbatim / contemporaneous notes:
+- Three exact quotes (only if accurately captured and permissioned):
   1.
   2.
   3.
-- Surprising observation:
-- Product change suggested by this conversation:
-- Follow-up / evidence to validate:
+- Last real spend problem described:
+- Existing workaround/tool:
+- Surprising or contradictory evidence:
+- Product change supported by this evidence:
+- Remaining uncertainty and follow-up:
 
-**Submission note:** Keep the disclosure at the top if using these scenarios in the assignment. Replace them with real notes only after the conversations happen; do not convert the illustrative dialogue into attributed testimonials.
+## Synthesis rubric
+
+For each hypothesis, count supporting, contradicting and inconclusive conversations separately. Do not turn three anecdotes into a market-size claim. Prioritize a change when multiple qualified participants describe the same recent problem and its cost/workaround. Record disconfirming evidence, sample size, recruitment bias and missing data.
+
+## Current status
+
+**Real qualified interviews completed: 0 of 3.** No real customer quotes, spend data, endorsements or product-market-fit evidence are claimed. This protocol cannot substitute for actual conversations.
