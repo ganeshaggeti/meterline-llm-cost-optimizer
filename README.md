@@ -41,7 +41,7 @@ Never commit or paste secrets into GitHub issues, source files or chat.
 - A verified hard $5/day LLM provider-spend cap has not been implemented; the intake route's request limit is only a coarse abuse control.
 - Lead capture and report sharing require Supabase configuration; email requires Resend configuration.
 - No price-alert subscription workflow is implemented.
-- Dynamic report-specific social preview metadata still needs end-to-end verification.
+- Shared reports now generate report-specific Open Graph and Twitter summary-card metadata using the public savings estimate; verify previews with real shared report URLs after backend configuration.
 
 ## Run locally
 
