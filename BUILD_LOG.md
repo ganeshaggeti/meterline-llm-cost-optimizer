@@ -16,3 +16,9 @@ This log records work that actually happened. Do not backdate entries or invent 
 - Security decision: service-role and provider keys remain server-side. The $5/day AI control is an application-side reservation ceiling, not a provider billing cap.
 - Additional automated verification: production Lighthouse mobile audit workflow completed successfully on all three runs. Scores: Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96, SEO 100/100/100. GitHub Actions CI run #84 also completed successfully on the Lighthouse workflow commit.
 - Remaining: three genuine customer interviews, real screenshots and demo recording, live price verification, quality benchmarks, provider-side spend controls and deeper rate-limit/budget concurrency tests. The assignment's six-day log and five-distinct-calendar-day commit cadence were not met; only actual work dates are recorded. Do not fabricate evidence or claim these checks passed.
+
+
+## 2026-12-16 — Submission presentation materials
+
+- Work completed: added a demo-video production pack with a narrated product walkthrough, architecture explainer prompt, synthetic-scenario prompt and production safeguards; added three explicitly fictional customer scenarios for use only in labelled dramatizations; linked both documents from the README.
+- Evidence boundary: no rendered AI video or genuine customer interview is claimed by these documents. Existing Playwright artifacts are browser captures, not AI-generated testimonials.
