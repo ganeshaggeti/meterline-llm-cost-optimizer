@@ -19,6 +19,8 @@ Production deployment was confirmed **Ready** on 2026-12-16.
 - Public reports persisted through Supabase; the server recalculates cost figures from validated workload lines.
 - Lead persistence and transactional confirmation email using Supabase and Resend, with optional company, role and monthly-spend qualification fields.
 - Supabase-backed per-IP request limits and an atomic daily AI budget reservation.
+- Supabase-backed catalogue price-alert subscriptions with a daily authenticated Vercel Cron check (catalogue changes only, not live provider feeds).
+- Playwright production screenshot/video capture workflow; downloadable evidence is attached to its GitHub Actions run.
 - Vitest cases, GitHub Actions CI and technical/business documentation.
 
 ## Deployment configuration
@@ -30,8 +32,9 @@ The deployed application uses these server-side environment variables:
 - `OPENAI_API_KEY` — required for AI workload extraction.
 - `RESEND_API_KEY` — required for confirmation email.
 - `LEAD_FROM_EMAIL` — optional sender override. The current test deployment successfully sent using Resend's `onboarding@resend.dev` sender.
+- `CRON_SECRET` — required to authorize Vercel's scheduled price-alert check; set it as a secret environment variable and redeploy.
 
-To reproduce the setup, create a Supabase project, run `supabase/schema.sql` in its SQL Editor, configure the environment variables in Vercel, and redeploy. Never commit or paste secrets into source files, issues or chat.
+To reproduce the setup, create a Supabase project, run `supabase/schema.sql` and then `supabase/price-alerts.sql` in its SQL Editor, configure the environment variables in Vercel, and redeploy. Vercel Cron runs `/api/cron/price-alerts` daily at 09:00 UTC. Never commit or paste secrets into source files, issues or chat.
 
 ## Verification status (2026-12-16)
 
@@ -56,11 +59,12 @@ Lead capture is limited to five submissions/day per hashed client IP. Configure 
 
 - Model prices are illustrative and have not been independently live-verified against every provider's current terms.
 - Model quality tiers are task-tag heuristics; there is no benchmark/evaluation harness or quality guarantee.
-- AI intake results are reviewable, but inferred values are not yet individually marked as inferred in the editor.
-- No price-alert subscription workflow is implemented.
+- AI intake currently presents a general review reminder; it does not identify each individual inferred field.
+- Price alerts compare the locally maintained catalogue snapshot when it changes in a later deployment. They do not poll official provider price feeds; do not describe them as live market alerts. The migration must be applied and `CRON_SECRET` configured before subscriptions work in production.
 - Report-specific Open Graph and Twitter metadata are generated, but link-preview rendering has not been independently checked across social platforms.
 - Lighthouse mobile audit (three production runs): Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96, SEO 100/100/100. See the [Lighthouse workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49762906618).
-- The customer interview requirement and genuine screenshots/demo recording remain outstanding.
+- Three real production evidence files (desktop screenshot, mobile screenshot, and browser recording) were captured by the [production demo workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275); download its `meterline-live-demo-evidence` artifact. The recording demonstrates page scrolling, not a complete end-to-end user journey.
+- The customer interview requirement remains outstanding; no conversations have been represented as real.
 
 ## Run locally
 
