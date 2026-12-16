@@ -1,27 +1,33 @@
-> **Status:** This document describes business-model hypotheses and cost categories. It contains no actual customer revenue, supplier discount, measured margin or validated willingness-to-pay data.
+> **Status:** All prices, conversion rates, customer counts and operating costs below are explicit planning assumptions for a hypothetical business. There is no actual revenue, validated willingness to pay, signed customer, measured gross margin, supplier discount or verified savings claim.
 
 # Unit economics
 
-## Revenue model hypotheses
+## Proposed business model
 
-Meterline could monetize through a monthly subscription, a share of verified savings, or a managed optimization engagement. These are hypotheses to test, not established revenue streams. A subscription is easier to forecast and can support recurring value such as price-change alerts, workload history, approval workflows and audit trails. A savings share aligns incentives but introduces disagreements about the baseline, traffic seasonality, provider credits and whether quality or latency changed. A managed engagement can validate willingness to pay early, but requires expert time and is less scalable.
+Start with a productized monthly subscription for teams that need recurring workload estimates, saved reports, price-change review and approval history. Test a **$499/month Team plan** only as a pricing hypothesis; do not display it as an existing offer until willingness to pay is tested. A lower-cost self-serve tier could be considered later, while a fixed-fee optimization audit may be a better early service for teams that need hands-on evaluation. A percentage of savings is less attractive initially because baseline traffic, provider credits, seasonality and quality regressions make attribution contentious.
 
-The fictional committed-capacity offer in the prototype assumes a 20% reduction against list pricing. This is only a scenario in the calculator. It is not a supplier agreement, a guaranteed discount, a realized margin or a commitment available to customers. A real offer would require negotiated provider rates, minimum spend, eligible model families, term length, usage forecasts, payment terms, credit risk and an explicit allocation of savings.
+The unit of value is one customer account with one or more production workloads reviewed each month. The calculator's modeled difference between baseline and optimized spend is not Meterline revenue and is not verified savings. Savings should be called verified only after a production change is measured against a documented baseline using provider usage or invoice evidence, with task-quality, latency, error-rate and reliability guardrails.
 
-## Customer-level unit
+## Direct cost assumptions
 
-The working unit is one customer workload for one month. Baseline API spend is estimated from monthly requests, average input/output tokens and model rates. Optimized spend is estimated after candidate model routing and eligible cache/batch assumptions. The difference is a modeled opportunity, not revenue and not verified savings. Verification requires a documented baseline, production traffic after a change, invoice or provider-usage evidence, and guardrails for task quality, latency, errors and reliability.
+For planning, assume a small self-serve account incurs $25/month of hosting, database, email and observability costs, plus $15/month of support and operations allocation. These are placeholders to be replaced with actual bills and time tracking. For a $499 subscription, assumed direct cost is $40 and contribution before acquisition, engineering and tax is $459, or 92.2%. This is a gross contribution illustration, not a measured gross margin. A managed audit would have materially higher labor cost and should be priced separately.
 
-A useful qualification threshold should consider both absolute spend and the amount of work required to implement a change. A team spending a few dollars per month may not justify a managed engagement even if the percentage saving looks large. Conversely, a larger workload may justify deeper evaluation even when the percentage saving is modest.
+AI intake is intentionally limited to structured extraction; the cost engine is deterministic. The application-side $5/day reservation cap reduces exposure but is not a provider invoice cap. Actual unit economics must include provider usage, retries, failed requests, database operations, email, hosting, support, refunds and payment fees. Configure provider-side spend alerts and review invoices rather than relying on the app-side reservation alone.
 
-## Cost structure
+## CAC hypotheses by channel
 
-Direct operating costs include hosting, database storage and reads, observability, transactional email, payment processing and any paid LLM calls used for workload intake. The current design keeps the cost engine deterministic and confines the LLM to converting plain-English descriptions into a structured draft. Manual entry remains available. Request limits and an application-side daily reservation ledger reduce abuse exposure, but they do not replace provider-side spending limits or invoice monitoring.
+The first channel is founder-led participation in technical communities. Cash CAC may be close to $0, but founder time is not free. At an assumed 8 hours of work valued at $40/hour to acquire one paying account, fully loaded CAC is $320. A technical-content channel might require 12 hours at the same assumed rate, or $480 per acquired account. A partner/referral channel might require $100 in referral or enablement cost plus 2 hours of founder time ($80), or $180. These are scenario calculations, not measured CAC. Record hours, cash spend, qualified leads and paid conversions by source before deciding which channel is repeatable.
 
-Other costs include engineering, customer support, security reviews, sales time and acquisition. A managed service has higher labor cost per account; a self-serve subscription needs stronger onboarding, documentation and support automation.
+## Conversion assumptions and payback
 
-## Validation plan
+An illustrative funnel for 1,000 qualified visits is 300 workload starts (30%), 150 completed estimates (50% of starts), 60 recommendation reviews (40% of completions), 15 qualified review requests (25% of engaged users), 6 technical calls (40% of requests), and 2 paid accounts (33% of calls). At $499 MRR, those two accounts produce $998 MRR. Every rate is an unvalidated planning assumption. If the funnel produces fewer paid accounts, improve trust and qualification rather than increasing traffic blindly.
 
-Before selecting a price, interview people who personally pay or manage inference bills. Ask what budget they control, how often they revisit model choices, what evidence they trust and what a failed model migration would cost. Test willingness to pay with a concrete paid pilot rather than asking whether the idea sounds useful. Compare subscription, fixed-fee audit and verified-savings proposals.
+At $459 monthly contribution, a $320 CAC has a simple payback of about 0.7 months; a $480 CAC is about 1.0 month; and a $180 CAC is about 0.4 months. This excludes fixed payroll, taxes, churn, payment fees and the time needed to deliver onboarding. Do not use these payback figures as forecasts until actual retention and support costs are known.
 
-Track gross margin after hosting, database, email, AI intake and support costs. Track acquisition cost only after a repeatable channel exists. Do not forecast lifetime value from unvalidated retention assumptions. The first economic milestone is evidence that customers will share a redacted workload, act on a recommendation and pay for continued monitoring or implementation support.
+## What $1m ARR in 18 months would require
+
+At $499/month, one account represents $5,988 annual recurring revenue. Reaching $1,000,000 ARR therefore requires about 168 active accounts (168 × $5,988 = $1,005,984 ARR). A hypothetical path is 10 accounts by month 6, 50 by month 12 and 168 by month 18. That implies adding roughly 118 net accounts in the final six months, before churn, which is an aggressive growth assumption for an unvalidated product. It would require repeatable acquisition, onboarding that does not depend on founder time, strong retention and credible proof that customers act on recommendations. It is a reverse-planned target, not a forecast or evidence of demand.
+
+## Validation gates
+
+Before committing to a price, speak with people who personally pay for or manage LLM API bills. Test a paid pilot with a concrete deliverable, not a hypothetical willingness-to-pay question. Measure account-level gross margin, CAC by source, conversion from technical call to paid pilot, 90-day retention, support hours and verified savings. Do not infer lifetime value from assumed retention. If customers will not share a sanitized workload, cannot act on recommendations, or will not pay for recurring monitoring, revisit the product and business model before scaling acquisition.
