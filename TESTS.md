@@ -11,7 +11,7 @@ The automated suite lives in `tests/` and runs with `npm test`.
 - `npm run test`
 - `npm run build`
 
-## Cost engine coverage (19 automated cases)
+## Cost engine coverage (20 automated cases)
 
 1. Positive baseline spend.
 2. Savings never negative when a candidate costs more.
@@ -34,7 +34,8 @@ The automated suite lives in `tests/` and runs with `npm test`.
 16. Zero requests are rejected.
 17. Zero monthly requests and zero token volumes remain finite.
 18. Workloads above documented request and token ceilings are rejected.
-19. Committed-capacity scenario savings are reported separately from core savings; empty workload lists return zero.
+19. Committed-capacity scenario savings are reported separately from core savings.
+20. Empty workload lists return zero, and cache/batch savings are explained even when the current model remains selected.
 
 ## Manual end-to-end checks confirmed by the project owner
 
