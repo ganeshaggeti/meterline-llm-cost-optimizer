@@ -1,2 +1,6 @@
-import {NextResponse} from 'next/server';
-export async function POST(req:Request){const body=await req.json();return NextResponse.json({ok:true,report:body,privacy:'Public reports must omit email and company.'},{headers:{'Cache-Control':'no-store'}});}
+import { NextResponse } from 'next/server';
+import { createClient } from '@supabase/supabase-js';
+import { z } from 'zod';
+import { WorkloadLineSchema } from '@/lib/types';
+const ReportSchema=z.object({lines:z.array(WorkloadLineSchema).min(1).max(20),results:z.object({current:z.number().nonnegative(),optimized:z.number().nonnegative(),withMeterline:z.number().nonnegative(),savings:z.number().nonnegative(),annualSavings:z.number().nonnegative(),lines:z.array(z.object({id:z.string(),currentModel:z.string(),recommendedModel:z.string(),current:z.number(),optimized:z.number(),savings:z.number(),reason:z.string(),options:z.array(z.object({name:z.string(),monthly:z.number()}))})),levers:z.record(z.number())})});
+export async function POST(req:Request){if(!process.env.SUPABASE_URL||!process.env.SUPABASE_SERVICE_ROLE_KEY)return NextResponse.json({error:'Public report storage is not configured.'},{status:503});try{const parsed=ReportSchema.parse(await req.json());const db=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});const id=crypto.randomUUID();const {error}=await db.from('public_reports').insert({id,payload:parsed});if(error)throw error;return NextResponse.json({url:`/report/${id}`},{headers:{'Cache-Control':'no-store'}});}catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Unable to create report.'},{status:400});}}
