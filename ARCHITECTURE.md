@@ -1,27 +1,36 @@
 # Architecture
 
 ## Overview
-Meterline is a Next.js App Router application written in TypeScript. The browser collects workload lines and displays estimates. The cost engine is a pure deterministic module; it does not call an LLM. Optional intake calls the OpenAI API from the server only and validates returned JSON with Zod.
+Meterline is a Next.js App Router application written in TypeScript. The browser collects workload lines, persists draft inputs in localStorage and displays estimates. The cost engine is a pure deterministic module: it does not call an LLM. Optional plain-English intake calls OpenAI from the server only and validates returned JSON with Zod.
 
 ## Request flow
-1. User enters workload details manually or submits a plain-English description.
-2. Intake endpoint applies a request-size limit and a basic per-process IP throttle.
-3. Optional AI extraction proposes structured lines. Zod validates provider, task, quality, token counts and shares.
-4. User can edit fields before calculation.
-5. lib/cost-engine.ts calculates estimates using lib/models.ts.
+1. A user enters workload details manually or submits a plain-English description.
+2. The intake endpoint enforces an 8 KB body limit and a 5,000-character description limit.
+3. Supabase RPCs apply a durable per-IP daily request limit and reserve a fixed amount against the UTC-day application AI budget before the provider call. The endpoint fails closed if required RPCs are unavailable.
+4. The server calls the fixed gpt-4o-mini model with bounded output and an eight-second timeout. The returned JSON is validated against the workload schema.
+5. The user reviews and edits the proposed values before calculation.
+6. lib/cost-engine.ts calculates costs deterministically from the manually maintained lib/models.ts catalogue.
+7. Public report creation validates workload lines and recalculates results on the server. It does not trust browser-supplied savings. Public reports contain workload inputs and calculated results, not lead email or raw intake descriptions.
+8. Lead capture validates and size-limits input, applies a durable per-IP limit, stores the lead in Supabase and optionally sends a confirmation email through Resend.
 
-## Cost assumptions
+## Cost assumptions and calculation order
 - Token prices are USD per million tokens and are illustrative catalogue values, not live pricing.
 - Tier compatibility is a heuristic, not a benchmark-backed quality guarantee.
-- Batch and cache shares are disjoint to avoid double counting.
-- Committed capacity is an illustrative 20% discount applied once to optimized spend; actual terms require a quote.
-- Calculation order: model/routing estimate, batch/cache estimate, committed-capacity estimate.
+- Model/task/quality compatibility is checked before a candidate can be recommended. If no suitable candidate exists, the current selection is retained for manual review.
+- Batchable and repeated-prefix shares are treated as disjoint request shares to avoid double counting.
+- The engine estimates model/routing cost, then applies eligible batch/cache assumptions, then shows the committed-capacity scenario separately. The 20% committed-capacity discount is illustrative and applied once to optimized spend.
+- A lower estimated cost is not evidence of quality parity. Cross-provider or tier changes require evaluation of representative prompts, latency, reliability, safety and fallback behavior.
 
 ## Persistence and privacy
-Workload form state is stored in browser localStorage. Persistent lead capture, durable rate limiting and public report storage are not implemented in this initial version. Public reports must omit email and company data.
+Workload drafts are stored in browser localStorage. Supabase stores public reports and lead records. Public report IDs are random UUIDs; report payloads omit lead contact information and raw prompts. IP addresses are hashed before being used as rate-limit keys. The service-role key is server-only. A production deployment still needs documented retention/deletion, backups, monitoring and privacy review.
 
-## Security
-Keep provider and database secrets server-side. Never expose service-role keys in NEXT_PUBLIC variables. Production needs shared rate limiting, request validation, a CSP, deletion policy and a verified provider spend cap.
+## Security and abuse controls
+- Never expose provider or database secrets in NEXT_PUBLIC_ variables.
+- Intake request body and description are size-limited; model output is bounded and the request has a timeout.
+- Supabase RPCs provide atomic daily intake reservations and fixed-window per-IP limits across instances.
+- The $5/day control is an application-side reservation ceiling ($0.50 per call, ten calls per UTC day), not invoice reconciliation or a substitute for provider-side spending limits.
+- Lead capture has a five-per-day per-IP limit. Routes fail closed when required Supabase functions are missing.
+- Before production, add operational alerting, retention/deletion workflows, abuse monitoring, CSP/security headers and provider-side budget controls.
 
 ## Known limitations
-No live price synchronization, benchmark-verified quality tiers, durable report persistence, transactional lead capture, production-grade shared rate limiting or verified $5/day provider spend cap.
+No live price synchronization, benchmark-verified quality tiers, automatic quality evaluation, price-alert workflow or verified invoice-level spend cap. Supabase and Resend integrations require credentials and end-to-end deployment verification. Public report previews need validation against real shared report URLs.
