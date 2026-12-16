@@ -44,7 +44,7 @@ Confirmed in the deployed application by the project owner:
 Confirmed in GitHub Actions:
 - [CI run #75](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49761308998) completed successfully. Its `verify` job passed `npm install`, `npm run typecheck`, `npm run test` and `npm run build`.
 
-These checks do not establish invoice-level savings, provider-side spending limits, concurrency behavior at the budget ceiling, or Lighthouse scores. See [TESTS.md](TESTS.md).
+These checks do not establish invoice-level savings, provider-side spending limits, or concurrency behavior at the budget ceiling. The three-run production Lighthouse mobile audit recorded Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96 and SEO 100/100/100. See [TESTS.md](TESTS.md).
 
 ## Budget and abuse controls
 
