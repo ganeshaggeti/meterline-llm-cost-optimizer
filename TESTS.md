@@ -1,8 +1,18 @@
-# Test plan
+# Test plan and verification record
 
-Automated cases are in tests/ and run with npm test. GitHub Actions run #65 completed the typecheck, Vitest suite and production build successfully. The later documentation-only commits triggered another run; check Actions for its final status.
+## Automated checks
 
-## Cost engine
+The automated suite lives in `tests/` and runs with `npm test`.
+
+[GitHub Actions CI run #75](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49761308998) completed successfully on 2026-12-16. The `verify` job passed all of these steps:
+
+- `npm install`
+- `npm run typecheck`
+- `npm run test`
+- `npm run build`
+
+## Cost engine coverage
+
 1. Positive baseline spend.
 2. Savings never negative when a candidate costs more.
 3. Spend scales with request volume.
@@ -15,19 +25,31 @@ Automated cases are in tests/ and run with npm test. GitHub Actions run #65 comp
 10. Missing eligible candidates preserve the current model and require review.
 11. Cross-tier/provider recommendations surface a quality warning.
 
-## Intake validation
+## Intake validation coverage
+
 12. Valid workload data is accepted.
 13. Unknown providers are rejected.
 14. Model/provider mismatch is rejected.
 15. Invalid cache/batch shares are rejected.
 16. Zero requests are rejected.
 
-## Operational checks still required
-- Apply supabase/schema.sql to a non-production Supabase project and verify report, lead, rate-limit and budget RPC behavior.
-- Verify intake rejects oversized/empty descriptions and fails closed when Supabase controls are absent.
-- Verify the daily budget rejects the request that would exceed the UTC-day ceiling, including concurrent calls.
-- Verify Resend only after configuring a verified sender.
-- Verify report links and OG/Twitter previews using a real report created from test workload data.
-- Run Lighthouse on the deployed production URL and record actual scores.
+## Manual end-to-end checks confirmed by the project owner
 
-Do not claim the operational checks above have passed until they are executed against configured services.
+- AI intake accepted a natural-language workload description and populated structured fields for review.
+- Supabase schema and required RPC functions were installed.
+- Public report creation succeeded and the generated report URL displayed the report.
+- Lead capture succeeded and the Meterline confirmation email was received.
+- The latest Vercel production deployment showed Ready.
+
+These are manual checks, not automated integration tests. They do not prove all error paths or concurrency conditions.
+
+## Remaining operational checks
+
+- Verify intake rejects oversized/empty descriptions and fails closed when Supabase controls are absent.
+- Verify the daily budget rejects a request that would exceed the UTC-day ceiling, including concurrent calls. The $5/day control is an application reservation ceiling, not a provider invoice limit.
+- Verify per-IP rate limits at their thresholds and under concurrent requests.
+- Check Open Graph/Twitter previews for a real public report URL.
+- Run Lighthouse on the deployed production URL and record actual mobile performance, accessibility and best-practices scores.
+- Validate model rates, cache/batch eligibility and model availability against current official provider terms before using the calculator for real purchasing decisions.
+
+Do not claim remaining operational checks have passed until they are actually executed.
