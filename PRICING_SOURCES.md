@@ -74,14 +74,14 @@ The following dated public rates are pinned as explicit scenario inputs (USD per
 | Internal compatibility ID | Display/API model | Input (peak where applicable) | Cached input | Output | Source |
 |---|---|---:|---:|---:|---|
 | `mistral-large` | Mistral Large 4 | 0.70 | 0.07 | 2.10 | [Mistral official pricing](https://docs.mistral.ai/inference/pricing), reviewed 2026-12-16 |
-| `mistral-small` | Mistral Small 4 | 0.15 | not listed in current rate-card view | 0.60 | [Mistral official pricing](https://docs.mistral.ai/inference/pricing), reviewed 2026-12-16 |
+| `mistral-small` | Mistral Small 4 | 0.15 | 0.015 | 0.60 | [Mistral official pricing](https://docs.mistral.ai/inference/pricing), reviewed 2026-12-16 |
 | `ministral-3b` | Ministral 3 3B | 0.10 | not published | 0.10 | [Mistral official pricing](https://docs.mistral.ai/inference/pricing), reviewed 2026-12-16; caching disabled |
 | `deepseek-reasoner` | `deepseek-v4-pro` / DeepSeek-V4-Pro-0813 | 1.32 | 0.044 | 3.96 | [DeepSeek official pricing](https://api-docs.deepseek.com/quick_start/pricing/), peak rate, reviewed 2026-12-16 |
 | `deepseek-chat` | `deepseek-flash` / DeepSeek-V4.1-Flash-1214 | 0.30 | 0.006 | 1.20 | [DeepSeek official pricing](https://api-docs.deepseek.com/quick_start/pricing/), peak rate, reviewed 2026-12-16 |
 
 DeepSeek's published off-peak rates are half of the peak rates. The current UI has no time-of-use distribution input, so the catalogue uses peak rates conservatively; it does not claim the user's actual bill will be at peak rates. The cached-input fields above represent the peak cache-hit prices, not cache-write prices. DeepSeek describes automatic prefix caching. The cost engine models the repeated-prefix share as cache hits only when the user supplies that share; this is an estimate, not a guarantee.
 
-Mistral's current rate card lists cached-input pricing for Mistral Large 4 ($0.07/1M) but shows no cached-input price for Mistral Small 4. The calculator therefore enables cache savings for Large 4 only and disables it for Small 4. The current form does not model region-specific endpoint premiums or batch tiers, so no regional or batch discount is assumed.
+Mistral's current rate card lists cached-input pricing for Mistral Large 4 ($0.07/1M) but shows no cached-input price for Mistral Small 4. The calculator enables cached-input savings for both Large 4 ($0.07/1M) and Small 4 ($0.015/1M), based on the current first-party rate card. The current form does not model region-specific endpoint premiums or batch tiers, so no regional or batch discount is assumed.
 
 **Important limitation:** internal IDs such as `deepseek-chat` and `deepseek-reasoner` are retained only to avoid breaking persisted workload data. They are compatibility keys, not API model names. Display labels and notes identify the current model mapping. The legacy `deepseek-small` entry is disabled as a recommendation because it duplicates Flash and is not a separate small model.
 
