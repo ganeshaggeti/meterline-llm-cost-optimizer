@@ -1,5 +1,21 @@
 import { NextResponse } from 'next/server';
+import { createClient } from '@supabase/supabase-js';
+import { createHash } from 'node:crypto';
 import { parseIntake } from '@/lib/intake';
 export const runtime='nodejs';
-const requests=new Map<string,{count:number;reset:number}>();
-export async function POST(req:Request){const ip=req.headers.get('x-forwarded-for')?.split(',')[0]||'unknown';const now=Date.now();const entry=requests.get(ip);if(entry&&entry.reset>now&&entry.count>=10)return NextResponse.json({error:'Daily intake limit reached. Please use manual entry.'},{status:429});if(!entry||entry.reset<now)requests.set(ip,{count:1,reset:now+86400000});else entry.count++;try{const body=await req.json();if(typeof body.description!=='string'||body.description.length===0||body.description.length>5000)return NextResponse.json({error:'Description must be 5,000 characters or fewer.'},{status:400});return NextResponse.json(await parseIntake(body.description));}catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Unable to parse workload. Use the manual form.'},{status:400});}}
+export async function POST(req:Request){
+ try{
+  const raw=await req.text();
+  if(raw.length>8_000)return NextResponse.json({error:'Request is too large.'},{status:413});
+  const body=JSON.parse(raw);
+  if(typeof body.description!=='string'||body.description.trim().length===0||body.description.length>5000)return NextResponse.json({error:'Description must contain 1–5,000 characters.'},{status:400});
+  if(!process.env.SUPABASE_URL||!process.env.SUPABASE_SERVICE_ROLE_KEY)return NextResponse.json({error:'AI intake rate limiting is not configured. Use manual entry.'},{status:503});
+  const ip=req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'unknown';
+  const key=createHash('sha256').update('intake:'+ip).digest('hex');
+  const db=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});
+  const {data:allowed,error}=await db.rpc('consume_api_limit',{p_key:key,p_limit:10,p_window_seconds:86_400});
+  if(error)return NextResponse.json({error:'AI intake rate limiting is not configured. Use manual entry.'},{status:503});
+  if(!allowed)return NextResponse.json({error:'Daily AI intake limit reached. Please use manual entry.'},{status:429});
+  return NextResponse.json(await parseIntake(body.description));
+ }catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Unable to parse workload. Use the manual form.'},{status:400});}
+}
