@@ -20,7 +20,7 @@ export function PriceAlerts(){
  }
  return <section className="panel" style={{padding:24,marginTop:22}}>
   <div className="eyebrow">04 / PRICE ALERTS</div><h2>Watch catalogue rate changes</h2>
-  <p style={{color:'#65736c'}}>Receive an email when a Meterline catalogue rate changes by your selected threshold. This checks Meterline's published assumptions, not live provider price feeds.</p>
+  <p style={{color:'#65736c'}}>Receive an email when a Meterline catalogue rate changes by your selected threshold. This checks Meterline&apos;s published assumptions, not live provider price feeds.</p>
   <form onSubmit={submit}>
    <label>Email<input className="field" type="email" required maxLength={254} value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
    <label>Model<select className="field" value={modelId} onChange={e=>setModelId(e.target.value)}>{MODELS.map(m=><option key={m.id} value={m.id}>{m.provider} — {m.name}</option>)}</select></label>
