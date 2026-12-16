@@ -4,7 +4,7 @@ import { calculate } from '@/lib/cost-engine';
 import { MODELS } from '@/lib/models';
 import { PriceAlerts } from '@/components/price-alerts';
 import { providers,tasks,qualities,type WorkloadLine } from '@/lib/types';
-const money=(n:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const money=(n:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
 const makeLine=():WorkloadLine=>({id:crypto.randomUUID(),provider:'OpenAI',modelId:'gpt-4.1-mini',requestsPerMonth:100000,inputTokens:1200,outputTokens:400,task:'chat',quality:'good enough is fine',repeatedPrefixShare:.3,batchableShare:.2});
 const persistLines=(next:WorkloadLine[])=>{try{localStorage.setItem('meterline-workloads',JSON.stringify(next));}catch{/* Storage can be unavailable or full; manual editing still works for this session. */}};
 export function Optimizer(){
@@ -26,8 +26,8 @@ export function Optimizer(){
  <div className="grid" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(190px,1fr))',gap:12,marginTop:14}}>
  <label>Provider<select className="field" value={l.provider} onChange={e=>{const p=e.target.value as WorkloadLine['provider'];const m=MODELS.find(x=>x.provider===p)!;update(l.id,{provider:p,modelId:m.id as WorkloadLine['modelId']})}}>{providers.map(p=><option key={p}>{p}</option>)}</select></label>
  <label>Model<select className="field" value={l.modelId} onChange={e=>update(l.id,{modelId:e.target.value as WorkloadLine['modelId']})}>{MODELS.filter(m=>m.provider===l.provider).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
- <label>Requests / month<input className="field" type="number" min="1" value={l.requestsPerMonth} onChange={e=>update(l.id,{requestsPerMonth:Math.max(1,Math.floor(Number(e.target.value)||1))})}/></label>
- <label>Avg input tokens<input className="field" type="number" min="0" value={l.inputTokens} onChange={e=>update(l.id,{inputTokens:Math.max(0,Math.floor(Number(e.target.value)||0))})}/></label>
+ <label>Requests / month<input className="field" type="number" min="1" max="100000000" value={l.requestsPerMonth} onChange={e=>update(l.id,{requestsPerMonth:Math.min(100000000,Math.max(1,Math.floor(Number(e.target.value)||1)))})}/></label>
+ <label>Avg input tokens<input className="field" type="number" min="0" max="2000000" value={l.inputTokens} onChange={e=>update(l.id,{inputTokens:Math.min(2000000,Math.max(0,Math.floor(Number(e.target.value)||0)))})}/></label>
  <label>Avg output tokens<input className="field" type="number" min="0" value={l.outputTokens} onChange={e=>update(l.id,{outputTokens:Math.max(0,Number(e.target.value))})}/></label>
  <label>Task<select className="field" value={l.task} onChange={e=>update(l.id,{task:e.target.value as WorkloadLine['task']})}>{tasks.map(t=><option key={t}>{t}</option>)}</select></label>
  <label>Quality requirement<select className="field" value={l.quality} onChange={e=>update(l.id,{quality:e.target.value as WorkloadLine['quality']})}>{qualities.map(q=><option key={q}>{q}</option>)}</select></label>
