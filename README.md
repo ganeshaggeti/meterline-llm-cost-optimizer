@@ -16,7 +16,7 @@ The user-visible Next.js app has been deployed to Vercel and the homepage was co
 - Browser-local workload persistence.
 - Deterministic cost calculator with model alternatives, an explanatory savings-lever chart, and illustrative routing/cache/batch/committed-capacity assumptions.
 - Optional server-side AI intake with Zod schema validation and manual-entry fallback.
-- Server API route for public report persistence using Supabase.
+- Server API route for public report persistence using Supabase; server recalculates all cost figures from validated workload lines rather than trusting browser-supplied results.
 - Server API route for lead persistence and optional transactional email using Supabase and Resend.
 - Initial Vitest cases, CI workflow and technical/business documentation.
 
@@ -37,8 +37,8 @@ Never commit or paste secrets into GitHub issues, source files or chat.
 - Model prices are illustrative and are not live-verified against every provider's current terms.
 - Model quality tiers are task-tag heuristics; there is no benchmark/evaluation harness or quality guarantee.
 - AI intake fields are not yet individually marked as inferred in the editor.
-- Intake and lead rate limits currently use in-memory maps; they are not durable across serverless instances.
-- A verified hard $5/day LLM spend cap has not been implemented.
+- Intake and lead routes now use a Supabase RPC for durable fixed-window limits (10 AI-intake calls/day and 5 lead submissions/day per hashed client IP); the routes fail closed until the schema is applied. These limits are not a hard provider-spend cap.
+- A verified hard $5/day LLM provider-spend cap has not been implemented; the intake route's request limit is only a coarse abuse control.
 - Lead capture and report sharing require Supabase configuration; email requires Resend configuration.
 - No price-alert subscription workflow is implemented.
 - Dynamic report-specific social preview metadata still needs end-to-end verification.
@@ -70,7 +70,7 @@ The Vercel production build passed after the latest fixes. Local Vitest and type
 1. Next.js App Router keeps UI and server-side intake in one TypeScript codebase.
 2. Cost calculations are deterministic; the LLM only proposes structured intake fields.
 3. Manual entry works without an AI key.
-4. Batch and cache shares are treated as disjoint to avoid double counting.
+4. Batch and cache shares are treated as disjoint to avoid double counting; recommendations do not claim an upgrade as savings when its modeled cost is higher than the current selection.
 5. Assumptions and known limitations are disclosed instead of presenting estimates as guaranteed savings.
 
 ## Screenshots and demo
