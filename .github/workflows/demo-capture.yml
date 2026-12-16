@@ -1,0 +1,26 @@
+name: Capture production demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/capture-demo.mjs'
+      - '.github/workflows/demo-capture.yml'
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Capture live desktop and mobile screenshots and demo video
+        run: node scripts/capture-demo.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meterline-live-demo-evidence
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
