@@ -19,5 +19,12 @@ export async function POST(req:Request){
   const {error}=await db.from('public_reports').insert({id,payload});
   if(error)throw error;
   return NextResponse.json({url:`/report/${id}`},{headers:{'Cache-Control':'no-store'}});
- }catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Unable to create report.'},{status:400});}
+ }catch(e){
+  console.error('Public report creation failed:',e);
+  const detail=e instanceof Error?e.message:
+   e&&typeof e==='object'&&'message' in e&&typeof e.message==='string'?e.message:
+   'Unexpected server error while creating the report.';
+  const code=e&&typeof e==='object'&&'code' in e&&typeof e.code==='string'?e.code:undefined;
+  return NextResponse.json({error:detail,...(code?{code}:{})},{status:400});
+ }
 }
