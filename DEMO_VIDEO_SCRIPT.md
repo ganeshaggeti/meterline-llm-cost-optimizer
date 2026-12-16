@@ -1,6 +1,6 @@
 # Meterline demo video production pack
 
-**Status:** Scripts and production prompts only. No rendered AI video is claimed. The repository's Playwright evidence artifact is a real browser capture; it is not a narrated end-to-end product demo or customer testimonial.
+**Status:** Three original 10-second, 1280×720 animated fictional scenario clips have been rendered outside the repository and are available as conversation attachments. They are motion-graphics explainers, not photorealistic footage, real customer testimonials, or research evidence. Their filenames and disclosure are documented in [public/demo-scenarios/ASSET_MANIFEST.md](public/demo-scenarios/ASSET_MANIFEST.md). The MP4 binaries have not yet been committed to this repository. The repository's Playwright evidence artifact is a real browser capture; it is not a narrated end-to-end product demo.
 
 ## Deliverables and evidence labels
 
@@ -105,4 +105,4 @@ Generate the three storyboards above as separate clips. Use consistent fictional
 
 ## Current state
 
-The video pack is ready for generation and screen recording, but rendered video files are not included in this repository yet. The existing browser artifact is available from the [production evidence workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275).
+Three fictional scenario motion-graphics clips have been rendered and delivered as conversation attachments. The MP4 files are not yet stored in the repository; see [the asset manifest](public/demo-scenarios/ASSET_MANIFEST.md). The narrated product walkthrough and actual customer-research evidence remain separate outstanding deliverables. The existing browser artifact is available from the [production evidence workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275).
