@@ -14,7 +14,7 @@ The user-visible Next.js app has been deployed to Vercel and the homepage was co
 
 - Multiple workload lines with provider, model, volume, token, task, quality, cache-share and batch-share inputs.
 - Browser-local workload persistence.
-- Deterministic cost calculator with model alternatives and illustrative routing/cache/batch/committed-capacity assumptions.
+- Deterministic cost calculator with model alternatives, an explanatory savings-lever chart, and illustrative routing/cache/batch/committed-capacity assumptions.
 - Optional server-side AI intake with Zod schema validation and manual-entry fallback.
 - Server API route for public report persistence using Supabase.
 - Server API route for lead persistence and optional transactional email using Supabase and Resend.
