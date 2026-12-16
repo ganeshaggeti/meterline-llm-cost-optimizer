@@ -1,0 +1,3 @@
+import {ImageResponse} from 'next/og';
+export const runtime='edge';
+export async function GET(req:Request){const {searchParams}=new URL(req.url);const savings=searchParams.get('savings')||'0';return new ImageResponse(<div style={{height:'100%',width:'100%',display:'flex',flexDirection:'column',justifyContent:'space-between',background:'#173d30',color:'#fff',padding:64,fontFamily:'sans-serif'}}><div style={{fontSize:32,color:'#b8f3d4'}}>meterline</div><div style={{display:'flex',flexDirection:'column'}}><div style={{fontSize:28}}>Potential annual LLM savings</div><div style={{fontSize:88,fontWeight:800}}>${savings}</div></div><div style={{fontSize:24,color:'#c3d8ce'}}>Find the waste in your AI bill.</div></div>,{width:1200,height:630});}
