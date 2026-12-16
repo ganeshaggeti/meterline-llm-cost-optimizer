@@ -45,8 +45,8 @@ Confirmed in the deployed application by the project owner:
 - Latest Vercel production deployment showed **Ready**.
 
 Confirmed in GitHub Actions:
-- [Latest CI run #120](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49772906405) completed successfully. Its `verify` job passed `npm install`, `npm run typecheck`, `npm run test` and `npm run build`.
-- [Latest Lighthouse audit #37](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49772906465) completed successfully against production.
+- [Latest CI run #138](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49774792662) completed successfully. Its `verify` job passed `npm install`, `npm run typecheck`, `npm run test` and `npm run build`.
+- [Latest Lighthouse audit #55](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49774792672) completed successfully against production.
 
 These checks do not establish invoice-level savings, provider-side spending limits, or concurrency behavior at the budget ceiling. The three-run production Lighthouse mobile audit recorded Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96 and SEO 100/100/100. See [TESTS.md](TESTS.md).
 
@@ -63,7 +63,7 @@ Lead capture is limited to five submissions/day per hashed client IP. Configure 
 - AI intake currently presents a general review reminder; it does not identify each individual inferred field.
 - Price alerts compare the locally maintained catalogue snapshot when it changes in a later deployment. They do not poll official provider price feeds; do not describe them as live market alerts. The project owner reported applying the migration, configuring `CRON_SECRET`, and successfully saving a test alert. Scheduled notification delivery after a catalogue change has not yet been independently verified.
 - Report-specific Open Graph and Twitter metadata are generated, but link-preview rendering has not been independently checked across social platforms.
-- Lighthouse mobile audit (three production runs): Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96, SEO 100/100/100. See the [Lighthouse workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49772906465).
+- Lighthouse mobile audit (three production runs): Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96, SEO 100/100/100. See the [Lighthouse workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49774792672).
 - Three production browser evidence files (desktop screenshot, mobile screenshot, and browser recording) were captured by the [production demo workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275); download its `meterline-live-demo-evidence` artifact. The recording demonstrates page scrolling, not a complete end-to-end user journey.
 - The customer interview requirement remains outstanding; no conversations have been represented as real. The assignment's five-distinct-calendar-day commit cadence was not met and cannot be recreated retroactively.
 
