@@ -18,9 +18,9 @@ CI runs dependency installation, lint, TypeScript type-checking, Vitest and the 
 ## Screenshots and video
 
 - [Production browser evidence workflow/artifact](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275) — browser screenshots and a page-scroll recording. This is not a narrated end-to-end product demo.
-- [Demo video production pack](DEMO_VIDEO_SCRIPT.md) — narration, shot list, architecture animation and clearly disclosed fictional-scene prompts.
+- [Demo video production pack](DEMO_VIDEO_SCRIPT.md) — product walkthrough narration, shot list, architecture animation and three clearly disclosed fictional problem-dramatization storyboards.
 
-A finished narrated video and permanently hosted inline screenshots remain outstanding. Do not describe the production pack or browser-scroll recording as a completed product demo.
+The three synthetic-actor storyboards are fictional scenarios, not customer reviews, interviews, quotations or endorsements. Each must display the persistent label “AI-GENERATED FICTIONAL SCENARIO — NOT A REAL CUSTOMER OR TESTIMONIAL”. A finished narrated product video and permanently hosted inline screenshots remain outstanding. Do not describe the production pack or browser-scroll recording as a completed product demo.
 
 ## Implemented
 
