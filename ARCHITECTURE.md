@@ -12,6 +12,7 @@ Meterline is a Next.js App Router application written in TypeScript. The browser
 6. lib/cost-engine.ts calculates costs deterministically from the manually maintained lib/models.ts catalogue.
 7. Public report creation validates workload lines and recalculates results on the server. It does not trust browser-supplied savings. Public reports contain workload inputs and calculated results, not lead email or raw intake descriptions.
 8. Lead capture validates and size-limits input, applies a durable per-IP limit, stores the lead in Supabase and optionally sends a confirmation email through Resend.
+9. Price-alert subscriptions are stored server-side in Supabase and rate-limited by hashed IP. A Vercel Cron endpoint checks the current local model catalogue daily and sends a one-time email when a configured threshold is crossed.
 
 ## Cost assumptions and calculation order
 - Token prices are USD per million tokens and are illustrative catalogue values, not live pricing.
@@ -33,4 +34,4 @@ Workload drafts are stored in browser localStorage. Supabase stores public repor
 - Before production, add operational alerting, retention/deletion workflows, abuse monitoring, CSP/security headers and provider-side budget controls.
 
 ## Known limitations
-No live price synchronization, benchmark-verified quality tiers, automatic quality evaluation, price-alert workflow or verified invoice-level spend cap. Supabase and Resend integrations require credentials and end-to-end deployment verification. Public report previews need validation against real shared report URLs.
+Price alerts observe changes to the committed local catalogue only; there is no official provider price feed integration. The daily $5 AI budget is an application-side reservation ceiling, not a verified invoice-level/provider-side spend cap. Model quality tiers are heuristic and are not benchmark-verified. Supabase and Resend integrations require credentials and end-to-end deployment verification. Public report previews need validation against real shared report URLs.
