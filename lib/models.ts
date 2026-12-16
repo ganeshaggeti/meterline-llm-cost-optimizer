@@ -18,4 +18,4 @@ export const MODELS: Model[] = [
 {id:'llama-3-3-70b',name:'Llama 3.3 70B (Groq hosted)',provider:'Groq',tier:'frontier',input:.59,output:.79,cachedInput:.59,batchDiscount:0,cacheSupported:false,tasks:['chat','code generation','RAG/Q&A'],note:'Hosted open-weight example'},
 {id:'llama-3-1-8b',name:'Llama 3.1 8B (Groq hosted)',provider:'Groq',tier:'mid',input:.05,output:.08,cachedInput:.05,batchDiscount:0,cacheSupported:false,tasks:['chat','classification/extraction','summarisation'],note:'Small hosted open-weight example'}
 ];
-export const modelById=(id:string)=>MODELS.find(m=>m.id===id)??MODELS[0];
+export const modelById=(id:string)=>MODELS.find(m=>m.id===id)??MODELS.find(m=>m.id==='gpt-4.1-mini')!;
