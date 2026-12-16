@@ -64,3 +64,25 @@ Before the UI says “current verified price”:
 - the UI shows source, checked date and exclusions beside each estimate.
 
 **Status:** First-party source register and implementation gap audit completed. Exact current rate transcription, catalogue migration, cost-engine support and invoice-level validation remain outstanding. No numeric price in the app should currently be represented as a verified live quote.
+
+## Code catalogue migration — 2026-12-16
+
+The calculator now fails closed for unsupported optimization levers. Unverified legacy OpenAI, Anthropic and Google catalogue rows have cache and batch discounts disabled; their model prices remain illustrative and must not be described as current verified quotes. No batch discount is currently enabled in the application catalogue.
+
+The following dated public rates are pinned as explicit scenario inputs (USD per 1M tokens):
+
+| Internal compatibility ID | Display/API model | Input (peak where applicable) | Cached input | Output | Source |
+|---|---|---:|---:|---:|---|
+| `mistral-large` | Mistral Large 4 | 0.70 | 0.07 | 2.10 | [Mistral official pricing](https://docs.mistral.ai/inference/pricing), reviewed 2026-12-16 |
+| `mistral-small` | Mistral Small 4 | 0.15 | 0.015 | 0.60 | [Mistral official pricing](https://docs.mistral.ai/inference/pricing), reviewed 2026-12-16 |
+| `ministral-3b` | Ministral 3 3B | 0.10 | not published | 0.10 | [Mistral official pricing](https://docs.mistral.ai/inference/pricing), reviewed 2026-12-16; caching disabled |
+| `deepseek-reasoner` | `deepseek-v4-pro` / DeepSeek-V4-Pro-0813 | 1.32 | 0.044 | 3.96 | [DeepSeek official pricing](https://api-docs.deepseek.com/quick_start/pricing/), peak rate, reviewed 2026-12-16 |
+| `deepseek-chat` | `deepseek-flash` / DeepSeek-V4.1-Flash-1214 | 0.30 | 0.006 | 1.20 | [DeepSeek official pricing](https://api-docs.deepseek.com/quick_start/pricing/), peak rate, reviewed 2026-12-16 |
+
+DeepSeek's published off-peak rates are half of the peak rates. The current UI has no time-of-use distribution input, so the catalogue uses peak rates conservatively; it does not claim the user's actual bill will be at peak rates. The cached-input fields above represent the peak cache-hit prices, not cache-write prices. DeepSeek describes automatic prefix caching. The cost engine models the repeated-prefix share as cache hits only when the user supplies that share; this is an estimate, not a guarantee.
+
+Mistral's official rate card distinguishes standard and cached input. The calculator applies the published cached-input price only to the user-specified repeated-prefix share. The current form does not model region-specific endpoint premiums or batch tiers, so no regional or batch discount is assumed.
+
+**Important limitation:** internal IDs such as `deepseek-chat` and `deepseek-reasoner` are retained only to avoid breaking persisted workload data. They are compatibility keys, not API model names. Display labels and notes identify the current model mapping. The legacy `deepseek-small` entry is disabled as a recommendation because it duplicates Flash and is not a separate small model.
+
+This is a dated manual snapshot, not a live feed. Re-check provider pages before each release and retain an explicit unavailable/illustrative status for every row that has not been reconciled.
