@@ -4,14 +4,23 @@ Meterline is a Next.js and TypeScript prototype that estimates LLM workload spen
 
 > **Live demo:** https://meterline-llm-cost-optimizer-lilac.vercel.app/
 
-## Screenshots and demo evidence
+## Latest verification
 
-The production browser-capture workflow stores desktop and mobile screenshots plus a browser recording as a downloadable GitHub Actions artifact. The recording demonstrates page scrolling, not a complete end-to-end user journey. A narrated demo video and inline, permanently hosted screenshots remain outstanding.
+The latest main-branch commit currently verified by GitHub Actions is `7feb4596fe1d130d555a36f07a608a3376d4e2bf`:
 
-- [Production browser evidence workflow and artifact](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275)
-- [Demo video production pack](DEMO_VIDEO_SCRIPT.md)
-- [Latest verified CI run #173 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813649052)
-- [Latest verified Lighthouse audit #90 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813649173)
+- [CI #177 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813988693)
+- [Lighthouse audit #94 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813988790)
+
+CI runs dependency installation, lint, TypeScript type-checking, Vitest and the Next.js production build. Lighthouse audit #94 completed successfully; consult its artifact for exact measured scores. These checks verify the recorded commit, not a later un-deployed revision.
+
+**Deployment note:** the latest Vercel deployment attempt reported a deployment-rate limit with a retry window of 24 hours. The existing production URL remains the demo target, but do not assume the latest GitHub commit is deployed until Vercel reports Ready for that commit.
+
+## Screenshots and video
+
+- [Production browser evidence workflow/artifact](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275) — browser screenshots and a page-scroll recording. This is not a narrated end-to-end product demo.
+- [Demo video production pack](DEMO_VIDEO_SCRIPT.md) — product walkthrough narration, shot list, architecture animation and three clearly disclosed fictional problem-dramatization storyboards.
+
+The three synthetic-actor storyboards are fictional scenarios, not customer reviews, interviews, quotations or endorsements. Each must display the persistent label “AI-GENERATED FICTIONAL SCENARIO — NOT A REAL CUSTOMER OR TESTIMONIAL”. A finished narrated product video and permanently hosted inline screenshots remain outstanding. Do not describe the production pack or browser-scroll recording as a completed product demo.
 
 ## Implemented
 
@@ -25,12 +34,6 @@ The production browser-capture workflow stores desktop and mobile screenshots pl
 - Supabase-backed per-IP limits and an atomic daily AI budget reservation.
 - Supabase-backed catalogue price-alert subscriptions with an authenticated daily Vercel Cron check. Alerts compare local catalogue snapshots, not live provider feeds.
 - Vitest tests, GitHub Actions CI, Lighthouse workflow and technical/business documentation.
-
-## Verification status
-
-On commit `78e3539346f2a6e38b5057813dc62c1068eda437`, both [CI #173](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813649052) and [Lighthouse #90](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813649173) completed successfully. Later documentation-only commits are being rechecked; see the repository Actions page for the newest run status. CI runs dependency installation, lint, TypeScript type-checking, Vitest and the Next.js production build. The Lighthouse workflow completed successfully; consult its report artifact for exact measured scores.
-
-Manual checks reported by the project owner: AI intake returned editable structured fields; public report creation and display succeeded; lead capture succeeded and a confirmation email arrived; the Vercel production deployment showed Ready. These are owner-reported checks, not automated integration tests.
 
 ## Deployment configuration
 
@@ -53,7 +56,7 @@ Lead capture is limited to five submissions/day per hashed client IP. Configure 
 
 ## Known limitations and evidence gaps
 
-- Model prices are illustrative and have not been independently live-verified against every provider's current terms. See [PRICING_SOURCES.md](PRICING_SOURCES.md).
+- Model prices are illustrative and have not been independently reconciled to every provider's current terms. See [PRICING_SOURCES.md](PRICING_SOURCES.md).
 - Model quality tiers are task-tag heuristics; there is no benchmark/evaluation harness or quality guarantee. See [MODEL_TIERS.md](MODEL_TIERS.md).
 - AI intake presents a general review reminder; it does not identify each inferred field individually.
 - Price alerts compare the locally maintained catalogue snapshot when it changes in a later deployment. They do not poll official provider price feeds. Saving a test alert was reported; scheduled notification delivery after a real catalogue change has not been independently verified.

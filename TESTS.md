@@ -18,16 +18,16 @@ The suite covers positive baseline spend; zero-request and zero-token boundaries
 
 The suite covers valid workload data, unknown providers, provider/model mismatch, invalid batch shares and zero requests. These are schema tests; they do not call the live OpenAI API.
 
-**Total: 30 automated unit/schema cases across two test files.** This is not a claim of 30 end-to-end tests or a formal code-coverage percentage.
+**Recorded suite inventory: 30 automated unit/schema cases across two test files.** This is not a claim of 30 end-to-end tests or a formal code-coverage percentage. Re-run `npm run test` on the final submission commit before submission.
 
-## Latest verified GitHub Actions
+## Latest verified main-branch GitHub Actions
 
-Both workflows completed successfully on commit `1735212a975f2f3555de301e98d0a8228861817f`:
+Both workflows completed successfully on commit `7feb4596fe1d130d555a36f07a608a3376d4e2bf`:
 
-- [CI run #171 — success](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49812877484). The workflow runs dependency installation, lint, TypeScript type-check, Vitest and Next.js production build.
-- [Lighthouse audit #88 — success](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49812877344). The audit workflow completed successfully against the production deployment. Consult its report artifact for exact current scores.
+- [CI run #177 — success](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813988693). The workflow runs dependency installation, lint, TypeScript type-check, Vitest and Next.js production build.
+- [Lighthouse audit #94 — success](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813988790). The audit workflow completed successfully against the production deployment. Consult its report artifact for exact current scores.
 
-Earlier three-run production Lighthouse mobile scores recorded Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96 and SEO 100/100/100. These are historical measurements, not a claim that the latest audit repeated the same scores.
+Earlier three-run production Lighthouse mobile scores recorded Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96 and SEO 100/100/100. These are historical measurements, not a claim that audit #94 repeated the same scores.
 
 ## Manual checks reported by the project owner
 
@@ -36,9 +36,9 @@ Earlier three-run production Lighthouse mobile scores recorded Performance 90/99
 - Public report creation succeeded and its URL displayed the report.
 - Lead capture succeeded and a confirmation email arrived.
 - A price-alert subscription was saved successfully.
-- The Vercel production deployment showed Ready.
+- The Vercel production deployment showed Ready at an earlier point.
 
-These are owner-reported manual checks, not automated integration tests. Scheduled price-alert email delivery after a real catalogue change has not been verified.
+These are owner-reported manual checks, not automated integration tests. Scheduled price-alert email delivery after a real catalogue change has not been verified. The latest deployment attempt was reported as rate-limited by Vercel; check the deployment status before claiming the latest commit is live.
 
 ## Remaining verification
 

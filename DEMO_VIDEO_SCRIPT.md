@@ -1,52 +1,108 @@
 # Meterline demo video production pack
 
-**Status:** Production script and AI-video prompts. This file is not evidence that an AI video has already been rendered. The repository's Playwright evidence artifact is a real browser capture; it is not a narrated AI-generated customer testimonial.
+**Status:** Scripts and production prompts only. No rendered AI video is claimed. The repository's Playwright evidence artifact is a real browser capture; it is not a narrated end-to-end product demo or customer testimonial.
 
-## Recommended deliverables
+## Deliverables and evidence labels
 
-1. Product walkthrough (75–90 seconds): use actual screen recordings from the deployed app for product claims.
-2. Architecture explainer (45–60 seconds): use motion graphics or diagrams; label it as an animated explainer.
-3. Simulated customer scenarios (three separate 20–30 second clips): use synthetic actors and a persistent on-screen label: **AI-GENERATED FICTIONAL SCENARIO — NOT A REAL CUSTOMER OR TESTIMONIAL**.
+1. **Product walkthrough (75–90 seconds):** record the actual deployed interface. Use screen capture for all product interactions; AI-generated UI footage must not be presented as the real application.
+2. **Architecture explainer (45–60 seconds):** AI-generated motion graphics are suitable. Label it as an animated architecture explainer.
+3. **Three fictional problem dramatizations (20–30 seconds each):** synthetic actors may portray hypothetical roles only. Keep a persistent on-screen label: **AI-GENERATED FICTIONAL SCENARIO — NOT A REAL CUSTOMER OR TESTIMONIAL**.
+4. **Customer research evidence:** only actual 10–15 minute conversations with people who pay for or manage LLM API usage count. Synthetic actors, generated voices and invented quotes are not research.
 
-Do not use synthetic actors to imply real customers endorsed Meterline. Do not use fictional quotes as evidence in the customer interview requirement.
+## Product walkthrough — 90-second shot list
 
-## Video 1 — Product walkthrough (90 seconds)
-
-### Visual and narration timeline
-
-| Time | Visual | Narration / on-screen copy |
+| Time | Capture | Voiceover |
 |---|---|---|
 | 0–8s | Title card: Meterline / LLM Cost Optimizer | “LLM usage grows across features, models and teams. Meterline helps turn token usage into a workload-level cost estimate.” |
 | 8–20s | Actual deployed workload form; enter provider, model, requests, input/output tokens | “Start by describing each workload: provider, model, monthly requests, token volumes, task type and quality needs.” |
-| 20–30s | Show plain-English intake and editable fields | “You can describe usage in plain English. AI proposes structured fields, and you review or edit them before calculating.” |
-| 30–45s | Actual results and per-line recommendation view | “The deterministic cost engine compares the baseline with candidate routing, caching and batch scenarios. The assumptions remain visible.” |
-| 45–58s | Show savings levers and alternatives | “Recommendations are estimates, not quality guarantees. Validate model changes with representative tasks, latency and reliability checks.” |
-| 58–70s | Actual share-report flow and public report | “Create a shareable report. The server validates the workload and recalculates the figures instead of trusting browser-submitted savings.” |
-| 70–80s | Lead request form and confirmation status | “A team can request a cost review. Lead capture is rate-limited and can send a confirmation email when configured.” |
-| 80–90s | Price-alert form and final title card | “Price alerts currently compare Meterline's maintained catalogue snapshot; they do not poll live provider price feeds. Meterline: make the assumptions visible before making a change.” |
+| 20–30s | Plain-English intake, then editable fields | “Describe usage in plain English. AI proposes structured fields, and you review or edit them before calculating.” |
+| 30–45s | Actual results and per-line recommendation | “The deterministic cost engine compares baseline spend with candidate routing, caching and batch scenarios.” |
+| 45–58s | Savings levers and alternatives | “These are independent estimates, not guaranteed or additive savings. Validate model changes against representative tasks, latency and reliability.” |
+| 58–70s | Share-report flow and public report | “Create a shareable report. The server validates the workload and recalculates the figures.” |
+| 70–80s | Lead request form and real confirmation state | “A team can request a cost review. Lead capture is rate-limited and can send a confirmation email when configured.” |
+| 80–90s | Price-alert form and title card | “Price alerts currently compare Meterline's maintained catalogue snapshot; they do not poll live provider price feeds.” |
 
-### Production notes
+## Three fictional AI-video storyboards
 
-- Capture the live website at the supplied production URL. Do not recreate product screens in a generative video model; generated UI can misrepresent the working product.
-- Use screen recording for the actual UI, then add captions, voiceover and transitions in an editor.
-- Blur or avoid displaying real email addresses, API keys, Supabase project secrets, browser profiles and personal notifications.
-- Show a test workload only. Label sample workloads and model rates as illustrative.
-- If the price-alert cron has not been verified, do not show a successful scheduled email delivery.
+These are problem-hypothesis dramatizations, not customer reviews. Use fictional actors and invented company names only. The mandatory disclosure must remain legible on screen for the full duration, including during transitions. Do not use real company logos, claim product usage, fabricate savings, or present dialogue as research quotations.
 
-## AI video prompts
+### Video 1 — Fictional SaaS founder: workload attribution (25 seconds)
+
+**Persistent lower-third:** “AI-GENERATED FICTIONAL SCENARIO — NOT A REAL CUSTOMER OR TESTIMONIAL”
+
+**Scene 1 (0–7s):** A fictional startup founder reviews a generic monthly cloud invoice. The screen shows blurred, non-numeric line items; no real vendor branding.
+
+**Dialogue (scripted, fictional):** “Our AI bill went up this month. The invoice gives me a total, but I still need to understand which feature is driving it.”
+
+**Scene 2 (7–17s):** Cut to a clean abstract diagram: support assistant, document summarizer and ticket classifier each feed separate workload meters.
+
+**Voiceover:** “A provider total does not always explain which product workflow creates the spend.”
+
+**Scene 3 (17–25s):** Show the actual Meterline interface as a separately recorded screen capture, not AI-generated UI.
+
+**Voiceover:** “Meterline helps model costs by workload. This is a product concept to validate with real users.”
+
+### Video 2 — Fictional engineering manager: quality versus cost (25 seconds)
+
+**Persistent lower-third:** “AI-GENERATED FICTIONAL SCENARIO — NOT A REAL CUSTOMER OR TESTIMONIAL”
+
+**Scene 1 (0–8s):** A fictional engineering manager reviews a generic model evaluation checklist beside a cost estimate.
+
+**Dialogue (scripted, fictional):** “A lower token price is not a saving if the new model creates more incorrect answers or retries.”
+
+**Scene 2 (8–17s):** Abstract split screen: cost meter on one side; correctness, latency and reliability indicators on the other. Do not display fabricated benchmark scores.
+
+**Voiceover:** “A responsible model change needs task-specific evaluation, latency checks and a rollback plan.”
+
+**Scene 3 (17–25s):** Show the actual Meterline quality-warning copy in a separately recorded screen capture.
+
+**Voiceover:** “Meterline estimates scenarios; your team decides whether a candidate is safe to test.”
+
+### Video 3 — Fictional platform engineer: pricing freshness (25 seconds)
+
+**Persistent lower-third:** “AI-GENERATED FICTIONAL SCENARIO — NOT A REAL CUSTOMER OR TESTIMONIAL”
+
+**Scene 1 (0–8s):** A fictional platform engineer compares two generic pricing documents with different revision dates.
+
+**Dialogue (scripted, fictional):** “If I cannot see the source and date behind a price, I cannot trust the comparison.”
+
+**Scene 2 (8–17s):** Abstract animation shows a model catalogue, source URL and checked-date field. Do not invent official rate numbers or claim a live feed.
+
+**Voiceover:** “Provider prices, cache rules and batch eligibility change. Estimates need traceable assumptions.”
+
+**Scene 3 (17–25s):** Show the actual pricing caveat in the Meterline app or documentation.
+
+**Voiceover:** “The current prototype uses a maintained illustrative catalogue, not live provider pricing.”
+
+## Recording checklist
+
+- Use the actual production URL and record at 1920×1080, 16:9, with browser zoom at 100%.
+- Capture a clean desktop journey and a separate mobile viewport; keep the browser console/network panel out of the final footage unless explaining a technical detail.
+- Use an explicitly illustrative test workload and show the input assumptions before the result.
+- Record the whole journey: landing page → workload entry → calculation → public report → lead capture confirmation → price-alert subscription state.
+- Hide email addresses, API keys, Supabase identifiers, browser profiles, personal notifications and other private data.
+- Do not show a successful scheduled alert email unless a real catalogue change has triggered and verified delivery.
+- Export captions and a transcript. Check every on-screen figure against the live UI before publishing.
+- Publish the finished video to a stable, reviewer-accessible URL and replace the README production-pack link with that URL.
+
+## AI-video generation prompts
 
 ### Opening motion graphic
 
-“Create an 8-second clean enterprise SaaS motion graphic for a product called Meterline, an LLM workload cost estimator. Abstract token streams flow into three labelled categories: model routing, caching and batch processing, then resolve into a simple cost comparison dashboard silhouette. Dark charcoal and restrained electric-lilac accents, crisp typography, no real company logos, no fabricated product UI, no numerical savings claims, 16:9, professional B2B software launch style.”
+“Create an 8-second clean enterprise SaaS motion graphic for a product called Meterline, an LLM workload cost estimator. Abstract token streams flow into three labelled categories: model routing, caching and batch processing, then resolve into a simple cost-comparison dashboard silhouette. Dark charcoal and restrained electric-lilac accents, crisp typography, no real company logos, no fabricated product UI, no numerical savings claims, 16:9, professional B2B software launch style.”
 
 ### Architecture explainer
 
 “Create a 12-second animated architecture explainer. Show a user workload description entering a validation step, then a clearly separated AI intake box that outputs structured draft fields for human review. Route approved fields into a deterministic cost engine and manually maintained model catalogue. Show a separate Supabase persistence layer for public reports and leads, and Resend for email. Use arrows and readable labels. Emphasize that AI does not calculate costs. No unsupported claims, no invented provider logos, 16:9.”
 
-### Simulated customer scenario — mandatory disclosure
+### Fictional persona videos
 
-“Create a 20-second fictional scenario with a synthetic actor portraying a hypothetical engineering manager discussing an illustrative LLM budget challenge. This is an educational dramatization, not a real interview, customer, endorsement or testimonial. Display a persistent lower-third for the entire clip: ‘AI-GENERATED FICTIONAL SCENARIO — NOT A REAL CUSTOMER OR TESTIMONIAL’. Do not name a real company. Do not claim the actor uses Meterline. Use no quotation marks implying verbatim research. Close with ‘Scenario illustrates a problem to validate through real customer discovery.’”
+Generate the three storyboards above as separate clips. Use consistent fictional actors within each clip, realistic but generic office environments, neutral professional wardrobe, natural conversational pacing and clean subtitles. Keep the disclosure visible at all times: “AI-GENERATED FICTIONAL SCENARIO — NOT A REAL CUSTOMER OR TESTIMONIAL”. Do not synthesize a real person's likeness or voice without their explicit consent.
 
-## Voiceover-only closing disclaimer
+### Voiceover-only closing disclaimer
 
 “Meterline is an early prototype. Pricing inputs are illustrative and are not live provider quotes. Model-tier matching is heuristic, and savings are estimates rather than verified invoice reductions. Evaluate quality, latency and reliability before changing production traffic.”
+
+## Current state
+
+The video pack is ready for generation and screen recording, but rendered video files are not included in this repository yet. The existing browser artifact is available from the [production evidence workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275).
