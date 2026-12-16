@@ -50,7 +50,6 @@ export function calculate(lines: WorkloadLine[]) {
     const ranked = eligible
       .map(model => ({ model, monthly: cost(line, model, true, true) }))
       .sort((a, b) => a.monthly - b.monthly);
-    const cheapest = ranked[0];
     // Keep the single-model recommendation separate from a comparable split
     // scenario. The split estimate is shown as an alternative, not silently
     // substituted for the selected recommendation.
