@@ -1,3 +1,5 @@
+> **Status:** This is an instrumentation proposal. No traffic, conversion, retention, customer savings or performance results are asserted here.
+
 # Product metrics
 
 ## North-star metric
