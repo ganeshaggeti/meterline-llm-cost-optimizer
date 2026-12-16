@@ -6,9 +6,7 @@
 
 ## Executive finding
 
-The current application catalogue is **not accurate enough to call current pricing**. Its static entries use legacy or generic model labels and simplified cache/batch assumptions. This document deliberately does not copy unverified numeric prices into the app or this register: provider price tables are dynamic, sometimes rendered by region/service tier, and must be captured against an exact SKU and endpoint at the time the implementation is updated.
-
-The current app remains an illustrative calculator. A source URL is not itself proof that a particular app row matches that provider's current SKU, rate, endpoint, region or contract.
+The current application catalogue is a **mixed-evidence scenario catalogue, not a live price feed**. A limited set of exact model rows has been reconciled to first-party rate cards and dated in the code migration section below. Other rows remain illustrative legacy estimates and must not be treated as current prices. Provider price tables can vary by exact SKU, region, endpoint, service tier and contract; a source URL alone does not prove that every app row matches a user's invoice.
 
 ## First-party source register
 
@@ -63,7 +61,7 @@ Before the UI says “current verified price”:
 - a scheduled source check and human review record catalogue diffs;
 - the UI shows source, checked date and exclusions beside each estimate.
 
-**Status:** First-party source register and implementation gap audit completed. Exact current rate transcription, catalogue migration, cost-engine support and invoice-level validation remain outstanding. No numeric price in the app should currently be represented as a verified live quote.
+**Status:** First-party source register and implementation gap audit completed. Selected exact SKUs are pinned as dated public list-price snapshots below. Full catalogue migration, all provider-specific pricing dimensions, and invoice-level validation remain outstanding. No app price is a live quote or a guarantee of a user's contracted rate.
 
 ## Code catalogue migration — 2026-12-16
 
