@@ -74,7 +74,7 @@ The following dated public rates are pinned as explicit scenario inputs (USD per
 | Internal compatibility ID | Display/API model | Input (peak where applicable) | Cached input | Output | Source |
 |---|---|---:|---:|---:|---|
 | `mistral-large` | Mistral Large 4 | 0.70 | 0.07 | 2.10 | [Mistral official pricing](https://docs.mistral.ai/inference/pricing), reviewed 2026-12-16 |
-| `mistral-small` | Mistral Small 4 | 0.15 | not listed | 0.60 | [Mistral official pricing](https://docs.mistral.ai/inference/pricing), reviewed 2026-12-16 |
+| `mistral-small` | Mistral Small 4 | 0.15 | not listed in current rate-card view | 0.60 | [Mistral official pricing](https://docs.mistral.ai/inference/pricing), reviewed 2026-12-16 |
 | `ministral-3b` | Ministral 3 3B | 0.10 | not published | 0.10 | [Mistral official pricing](https://docs.mistral.ai/inference/pricing), reviewed 2026-12-16; caching disabled |
 | `deepseek-reasoner` | `deepseek-v4-pro` / DeepSeek-V4-Pro-0813 | 1.32 | 0.044 | 3.96 | [DeepSeek official pricing](https://api-docs.deepseek.com/quick_start/pricing/), peak rate, reviewed 2026-12-16 |
 | `deepseek-chat` | `deepseek-flash` / DeepSeek-V4.1-Flash-1214 | 0.30 | 0.006 | 1.20 | [DeepSeek official pricing](https://api-docs.deepseek.com/quick_start/pricing/), peak rate, reviewed 2026-12-16 |
