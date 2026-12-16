@@ -1,34 +1,10 @@
 # Build log
 
-Keep this log truthful. Do not backdate entries or claim tests passed unless actually run. Add one entry on each day you work.
+Keep this log truthful. Add an entry only on a day work actually happens. Do not backdate entries or claim tests passed unless actually run. The assignment asks for six dated entries across the work period; future entries must be completed on the actual days worked.
 
-## YYYY-MM-DD — Setup
-- Work completed: repository and initial Next.js scaffold.
-- Decisions: TypeScript and deterministic cost engine.
-- Blockers: local install/build not verified.
+## 2026-12-16 — Initial implementation, validation and deployment fixes
 
-## YYYY-MM-DD — Cost engine
-- Work completed: schema, catalogue and first-pass calculator added.
-- Decisions: cache and batch shares are disjoint.
-- Blockers: official pricing verification pending.
-
-## YYYY-MM-DD — Intake
-- Work completed: server-side intake and Zod validation scaffold.
-- Decisions: manual entry remains available without API key.
-- Blockers: inferred-field UI and daily spend cap need work.
-
-## YYYY-MM-DD — Testing and docs
-- Work completed: unit tests and technical docs authored.
-- Decisions: document limitations instead of claiming incomplete integrations.
-- Blockers: tests not yet run locally.
-
-## YYYY-MM-DD — Deployment
-- Record actual work, choices and blockers.
-
-## YYYY-MM-DD — Final verification
-- Record actual test results, deployed URL and unresolved issues.
-
-## 2026-12-16 — Validation and catalogue consistency
-- Work completed: corrected the initial workload model ID, aligned MODEL_TIERS.md with the current catalogue, added model/provider consistency validation, added a valid model fallback for stale IDs, and capped AI intake output tokens.
-- Decisions: keep the pricing catalogue explicitly illustrative; do not claim a live price feed or quality equivalence.
-- Blockers: local dependency install, typecheck, tests and production build have not yet been run; durable daily AI spend cap and production rate limiting remain incomplete.
+- Work completed: repository and Next.js scaffold reviewed; corrected the initial workload model ID; aligned MODEL_TIERS.md with the catalogue; added model/provider consistency validation; added a valid model fallback for stale IDs; capped AI intake output tokens; added description-length validation; corrected Next.js internal navigation to use Link; fixed TypeScript model/provider dropdown types; clarified backend setup and limitations in README.
+- Deployment: Vercel production build initially exposed a Next.js lint error and two TypeScript dropdown type errors. Those fixes were committed. The user subsequently confirmed the Vercel deployment status as Ready and the homepage loaded.
+- Decisions: keep the pricing catalogue explicitly illustrative; do not claim a live price feed or quality equivalence. AI is limited to intake; calculations remain deterministic.
+- Blockers: local dependency install, Vitest and typecheck have not been run in this working session; durable cross-instance rate limiting, verified $5/day AI spend cap, live pricing verification, inferred-field indicators, and price alerts remain incomplete. Supabase and Resend integrations require deployment credentials and end-to-end verification.
