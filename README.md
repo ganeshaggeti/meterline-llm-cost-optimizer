@@ -8,43 +8,59 @@ A Next.js and TypeScript prototype for estimating LLM workload costs and compari
 
 https://meterline-llm-cost-optimizer-lilac.vercel.app/
 
-The app is deployed to Vercel. Homepage availability and the CI workflow have been checked, but optional backend integrations still need deployment configuration and end-to-end verification.
+Production deployment was confirmed **Ready** on 2026-12-16.
 
-## Implemented in the repository
+## Implemented
 
 - Multiple workload lines with provider, model, volume, token, task, quality, cache-share and batch-share inputs.
 - Browser-local workload persistence.
 - Deterministic cost calculator with model alternatives and an explanatory savings-lever chart.
 - Optional server-side AI intake with Zod schema validation and manual-entry fallback.
-- Public reports persisted through Supabase; server recalculates cost figures from validated workload lines.
-- Lead persistence and optional transactional email using Supabase and Resend.
+- Public reports persisted through Supabase; the server recalculates cost figures from validated workload lines.
+- Lead persistence and transactional confirmation email using Supabase and Resend.
 - Supabase-backed per-IP request limits and an atomic daily AI budget reservation.
 - Vitest cases, GitHub Actions CI and technical/business documentation.
 
-## Backend setup required
+## Deployment configuration
 
-1. Create a Supabase project and run the complete `supabase/schema.sql` in its SQL Editor. This installs the report/lead tables, request limiter and daily AI budget RPC.
-2. Add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel Project Settings → Environment Variables. Never expose the service-role key with a `NEXT_PUBLIC_` prefix.
-3. For AI intake, add `OPENAI_API_KEY`. Intake is pinned to `gpt-4o-mini`, limited to 1,200 output tokens and 5,000 input characters.
-4. For confirmation email, add `RESEND_API_KEY` and a verified `LEAD_FROM_EMAIL` sender.
-5. Redeploy after changing environment variables or applying the SQL schema.
+The deployed application uses these server-side environment variables:
 
-Never commit or paste secrets into GitHub issues, source files or chat.
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY` — server-only; never use a `NEXT_PUBLIC_` prefix.
+- `OPENAI_API_KEY` — required for AI workload extraction.
+- `RESEND_API_KEY` — required for confirmation email.
+- `LEAD_FROM_EMAIL` — optional sender override. The current test deployment successfully sent using Resend's `onboarding@resend.dev` sender.
+
+To reproduce the setup, create a Supabase project, run `supabase/schema.sql` in its SQL Editor, configure the environment variables in Vercel, and redeploy. Never commit or paste secrets into source files, issues or chat.
+
+## Verification status (2026-12-16)
+
+Confirmed in the deployed application by the project owner:
+- AI workload extraction returned structured, editable workload fields.
+- Supabase schema and required RPC functions were installed; public report creation succeeded and a generated report URL opened.
+- Lead capture succeeded and the Meterline confirmation email arrived in the inbox.
+- Latest Vercel production deployment showed **Ready**.
+
+Confirmed in GitHub Actions:
+- [CI run #75](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49761308998) completed successfully. Its `verify` job passed `npm install`, `npm run typecheck`, `npm run test` and `npm run build`.
+
+These checks do not establish invoice-level savings, provider-side spending limits, concurrency behavior at the budget ceiling, or Lighthouse scores. See [TESTS.md](TESTS.md).
 
 ## Budget and abuse controls
 
-The intake endpoint reserves $0.50 from a UTC-day ledger before each AI call and allows at most ten intake calls/day per hashed client IP. The atomic database reservation caps application-authorized intake at $5/day across app instances; failed or abandoned calls consume their reservation until the next UTC day. This is a conservative reservation ceiling, not reconciliation against the provider invoice: monitor actual OpenAI usage and retain provider-side spend limits as a second control. Routes fail closed if Supabase budget/rate-limit functions are missing.
+The intake endpoint reserves $0.50 from a UTC-day ledger before each AI call and allows at most ten intake calls/day per hashed client IP. The atomic database reservation caps application-authorized intake at $5/day across app instances; failed or abandoned calls consume their reservation until the next UTC day. This is a conservative application-side reservation ceiling, not reconciliation against the provider invoice or a hard provider billing limit. Monitor actual provider usage and configure provider-side spending controls as a second layer.
 
-Lead capture is limited to five submissions/day per hashed client IP. Configure retention/deletion, backups, monitoring and abuse controls before collecting real data.
+Lead capture is limited to five submissions/day per hashed client IP. Configure retention/deletion, backups, monitoring and abuse controls before collecting real customer data.
 
 ## Known limitations
 
-- Model prices are illustrative and are not live-verified against every provider's current terms.
+- Model prices are illustrative and have not been independently live-verified against every provider's current terms.
 - Model quality tiers are task-tag heuristics; there is no benchmark/evaluation harness or quality guarantee.
 - AI intake fields are not yet individually marked as inferred in the editor.
-- Lead capture and report sharing require Supabase configuration; email requires Resend configuration.
 - No price-alert subscription workflow is implemented.
-- Shared reports generate report-specific Open Graph and Twitter summary-card metadata; verify previews with real shared report URLs after backend configuration.
+- Report-specific Open Graph and Twitter metadata are generated, but link-preview rendering has not been independently checked across social platforms.
+- Formal Lighthouse mobile scores have not yet been recorded.
+- The customer interview requirement and genuine screenshots/demo recording remain outstanding.
 
 ## Run locally
 
@@ -58,16 +74,6 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Verification
-
-```bash
-npm run typecheck
-npm test
-npm run build
-```
-
-GitHub Actions has completed typecheck, tests and production build successfully on the previously inspected run. The workflow has since been updated to current action versions; check the latest Actions run for that revision.
-
 ## Key decisions
 
 1. Next.js App Router keeps UI and server-side intake in one TypeScript codebase.
@@ -78,8 +84,8 @@ GitHub Actions has completed typecheck, tests and production build successfully 
 
 ## Screenshots and demo
 
-Add three genuine screenshots and a short demo recording after testing the live app's main flows. Do not add mock screenshots or claim untested flows work.
+Add three genuine screenshots (workload form, results/recommendations, and shared report) plus a short recording of the live flow. Capture them from the deployed app after testing. Do not add mock screenshots or claim untested flows work.
 
 ## Assignment disclosures
 
-ChatGPT was used to assist with code and documentation. Review the implementation, run the tests, and describe your own verification honestly in the retrospective.
+ChatGPT was used to assist with code and documentation. The project owner should review the implementation and describe their own verification honestly in the retrospective.
