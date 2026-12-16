@@ -8,40 +8,43 @@ A Next.js and TypeScript prototype for estimating LLM workload costs and compari
 
 https://meterline-llm-cost-optimizer-lilac.vercel.app/
 
-The user-visible Next.js app has been deployed to Vercel and the homepage was confirmed to load. The build was accepted by Vercel after resolving TypeScript and Next.js lint errors. This does not mean every optional backend integration has been configured or end-to-end tested.
+The app is deployed to Vercel. Homepage availability and the CI workflow have been checked, but optional backend integrations still need deployment configuration and end-to-end verification.
 
 ## Implemented in the repository
 
 - Multiple workload lines with provider, model, volume, token, task, quality, cache-share and batch-share inputs.
 - Browser-local workload persistence.
-- Deterministic cost calculator with model alternatives, an explanatory savings-lever chart, and illustrative routing/cache/batch/committed-capacity assumptions.
+- Deterministic cost calculator with model alternatives and an explanatory savings-lever chart.
 - Optional server-side AI intake with Zod schema validation and manual-entry fallback.
-- Server API route for public report persistence using Supabase; server recalculates all cost figures from validated workload lines rather than trusting browser-supplied results.
-- Server API route for lead persistence and optional transactional email using Supabase and Resend.
-- Initial Vitest cases, CI workflow and technical/business documentation.
+- Public reports persisted through Supabase; server recalculates cost figures from validated workload lines.
+- Lead persistence and optional transactional email using Supabase and Resend.
+- Supabase-backed per-IP request limits and an atomic daily AI budget reservation.
+- Vitest cases, GitHub Actions CI and technical/business documentation.
 
 ## Backend setup required
 
-The app's optional integrations require server environment variables and database setup. Until these are configured, manual workload entry and local calculations remain usable, while AI intake, public report creation and lead capture may return a configuration message.
-
-1. Create a Supabase project and run `supabase/schema.sql` in its SQL Editor.
+1. Create a Supabase project and run the complete `supabase/schema.sql` in its SQL Editor. This installs the report/lead tables, request limiter and daily AI budget RPC.
 2. Add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel Project Settings → Environment Variables. Never expose the service-role key with a `NEXT_PUBLIC_` prefix.
-3. For AI intake, add `OPENAI_API_KEY`; optionally set `OPENAI_INTAKE_MODEL`.
+3. For AI intake, add `OPENAI_API_KEY`. Intake is pinned to `gpt-4o-mini`, limited to 1,200 output tokens and 5,000 input characters.
 4. For confirmation email, add `RESEND_API_KEY` and a verified `LEAD_FROM_EMAIL` sender.
-5. Redeploy after changing environment variables.
+5. Redeploy after changing environment variables or applying the SQL schema.
 
 Never commit or paste secrets into GitHub issues, source files or chat.
 
-## Known limitations — do not describe these as complete
+## Budget and abuse controls
+
+The intake endpoint reserves $0.50 from a UTC-day ledger before each AI call and allows at most ten intake calls/day per hashed client IP. The atomic database reservation caps application-authorized intake at $5/day across app instances; failed or abandoned calls consume their reservation until the next UTC day. This is a conservative reservation ceiling, not reconciliation against the provider invoice: monitor actual OpenAI usage and retain provider-side spend limits as a second control. Routes fail closed if Supabase budget/rate-limit functions are missing.
+
+Lead capture is limited to five submissions/day per hashed client IP. Configure retention/deletion, backups, monitoring and abuse controls before collecting real data.
+
+## Known limitations
 
 - Model prices are illustrative and are not live-verified against every provider's current terms.
 - Model quality tiers are task-tag heuristics; there is no benchmark/evaluation harness or quality guarantee.
 - AI intake fields are not yet individually marked as inferred in the editor.
-- Intake and lead routes now use a Supabase RPC for durable fixed-window limits (10 AI-intake calls/day and 5 lead submissions/day per hashed client IP); the routes fail closed until the schema is applied. These limits are not a hard provider-spend cap.
-- A verified hard $5/day LLM provider-spend cap has not been implemented; the intake route's request limit is only a coarse abuse control.
 - Lead capture and report sharing require Supabase configuration; email requires Resend configuration.
 - No price-alert subscription workflow is implemented.
-- Shared reports now generate report-specific Open Graph and Twitter summary-card metadata using the public savings estimate; verify previews with real shared report URLs after backend configuration.
+- Shared reports generate report-specific Open Graph and Twitter summary-card metadata; verify previews with real shared report URLs after backend configuration.
 
 ## Run locally
 
@@ -63,7 +66,7 @@ npm test
 npm run build
 ```
 
-The Vercel production build passed after the latest fixes. Local Vitest and typecheck results have not yet been independently run in this working session; do not claim they pass without running them.
+GitHub Actions has completed typecheck, tests and production build successfully on the previously inspected run. The workflow has since been updated to current action versions; check the latest Actions run for that revision.
 
 ## Key decisions
 
