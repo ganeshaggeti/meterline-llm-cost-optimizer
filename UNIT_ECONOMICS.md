@@ -1,0 +1,9 @@
+# Unit economics
+
+The proposed model is a subscription or managed optimization service for teams that want help implementing and monitoring routing changes. The fictional committed-capacity offer assumes a 20% reduction against list pricing; this is a scenario, not a supplier agreement or guaranteed margin. A real offer requires contracted rates, minimum commitments, usage forecasts, credit-risk analysis and a clear definition of eligible spend.
+
+The core unit is one customer workload per month. Baseline API spend is request volume multiplied by average input/output tokens and applicable rates. Optimized spend is estimated after model selection and eligible cache/batch assumptions. The difference is a theoretical savings pool, not revenue. Actual savings must be measured against invoices and production traffic while monitoring latency, quality and reliability.
+
+Potential revenue includes a fixed monthly subscription, a share of verified savings, or a managed optimization engagement. Subscription revenue is predictable but requires ongoing value such as alerts, audit trails and team controls. A savings share aligns incentives but can create disputes over baselines, seasonality and quality changes. Managed services validate demand early but scale less efficiently.
+
+Costs include engineering/support, hosting, database, observability, transactional email, paid intake calls, payment processing and acquisition. Keep calculations deterministic and limit optional AI extraction. Before charging, gather real customer evidence and measured before/after workloads. Do not treat illustrative discounts as margin or guaranteed savings.
