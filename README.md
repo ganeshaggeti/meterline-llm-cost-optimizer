@@ -10,8 +10,8 @@ The production browser-capture workflow stores desktop and mobile screenshots pl
 
 - [Production browser evidence workflow and artifact](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275)
 - [Demo video production pack](DEMO_VIDEO_SCRIPT.md)
-- [Latest CI run #171 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49812877484)
-- [Latest Lighthouse audit #88 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49812877344)
+- [Latest verified CI run #173 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813649052)
+- [Latest verified Lighthouse audit #90 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813649173)
 
 ## Implemented
 
@@ -28,7 +28,7 @@ The production browser-capture workflow stores desktop and mobile screenshots pl
 
 ## Verification status
 
-On commit `1735212a975f2f3555de301e98d0a8228861817f`, both [CI #171](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49812877484) and [Lighthouse #88](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49812877344) completed successfully. CI runs dependency installation, lint, TypeScript type-checking, Vitest and the Next.js production build. The Lighthouse workflow completed successfully; consult its report artifact for exact measured scores.
+On commit `78e3539346f2a6e38b5057813dc62c1068eda437`, both [CI #173](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813649052) and [Lighthouse #90](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49813649173) completed successfully. Later documentation-only commits are being rechecked; see the repository Actions page for the newest run status. CI runs dependency installation, lint, TypeScript type-checking, Vitest and the Next.js production build. The Lighthouse workflow completed successfully; consult its report artifact for exact measured scores.
 
 Manual checks reported by the project owner: AI intake returned editable structured fields; public report creation and display succeeded; lead capture succeeded and a confirmation email arrived; the Vercel production deployment showed Ready. These are owner-reported checks, not automated integration tests.
 
