@@ -3,7 +3,6 @@ import { useEffect,useMemo,useState } from 'react';
 import { calculate } from '@/lib/cost-engine';
 import { MODELS } from '@/lib/models';
 import { PriceAlerts } from '@/components/price-alerts';
-import { PriceAlerts } from '@/components/price-alerts';
 import { providers,tasks,qualities,type WorkloadLine } from '@/lib/types';
 const money=(n:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const makeLine=():WorkloadLine=>({id:crypto.randomUUID(),provider:'OpenAI',modelId:'gpt-4.1-mini',requestsPerMonth:100000,inputTokens:1200,outputTokens:400,task:'chat',quality:'good enough is fine',repeatedPrefixShare:.3,batchableShare:.2});
