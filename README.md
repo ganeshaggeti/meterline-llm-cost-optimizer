@@ -56,7 +56,7 @@ Lead capture is limited to five submissions/day per hashed client IP. Configure 
 
 - Model prices are illustrative and have not been independently live-verified against every provider's current terms.
 - Model quality tiers are task-tag heuristics; there is no benchmark/evaluation harness or quality guarantee.
-- AI intake fields are not yet individually marked as inferred in the editor.
+- AI intake results are reviewable, but inferred values are not yet individually marked as inferred in the editor.
 - No price-alert subscription workflow is implemented.
 - Report-specific Open Graph and Twitter metadata are generated, but link-preview rendering has not been independently checked across social platforms.
 - Lighthouse mobile audit (three production runs): Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96, SEO 100/100/100. See the [Lighthouse workflow](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49762906618).
