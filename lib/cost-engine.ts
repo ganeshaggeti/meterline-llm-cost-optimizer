@@ -57,9 +57,11 @@ export function calculate(lines: WorkloadLine[]) {
     const savings = Math.max(0, currentCost - best.monthly);
     const reason = !eligible.length
       ? 'No catalogue model matches this task and quality requirement. Keeping the selected model; review provider options manually.'
-      : best.model.id === current.id
-        ? 'No cheaper eligible model was found. Keep the selected model; no model-routing savings are assumed.'
-        : `Route this workload to ${best.model.name}; it matches the selected task and quality tier in this heuristic catalogue.`;
+      : best.model.id === current.id && savings > 0
+        ? 'Keep the selected model. The modeled reduction comes from the cache and batch opportunity shares, not from switching models.'
+        : best.model.id === current.id
+          ? 'No cheaper eligible model or cache/batch reduction was found. Keep the selected model; no savings are assumed.'
+          : `Route this workload to ${best.model.name}; it matches the selected task and quality tier in this heuristic catalogue.`;
     const currentMeetsSelection = eligible.some(model => model.id === current.id);
     const crossesProvider = best.model.provider !== current.provider;
     const downgradesTier =
