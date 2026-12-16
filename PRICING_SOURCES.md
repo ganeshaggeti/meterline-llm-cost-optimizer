@@ -28,7 +28,7 @@ The current app remains an illustrative calculator. A source URL is not itself p
 2. **Google billing surfaces must not be mixed.** Gemini Developer API pricing and Vertex AI pricing are separate. Vertex rates can vary by region/endpoint and service tier.
 3. **Rates can be time-dependent.** Some provider tables contain effective-date changes, time-of-day schedules or context thresholds. One static input/output pair cannot represent those conditions.
 4. **Cache writes are a separate cost.** The app models a simplified cached-input rate but does not model cache creation/write fees, TTL, minimum prefix size or provider-specific eligibility.
-5. **Batch pricing is not universal.** The current generic 50% discount must not be interpreted as a provider-wide guarantee. Import only a documented rate for a specific SKU and eligible workload.
+5. **Batch pricing is not universal.** The current catalogue models a 50% discount only for the two OpenAI SKUs with published Batch API rates; it is not a provider-wide guarantee. Import only a documented rate for a specific SKU and eligible workload.
 6. **Context and tokenization matter.** Long-context bands, modality and provider tokenization can change the bill.
 7. **Contract and region matter.** Account-specific discounts, negotiated commitments, region and service tier may make public list prices differ from invoices.
 8. **Quote-only models must not receive invented prices.** If the provider does not publish a rate, show “price unavailable / contact sales” and exclude it from numeric recommendations.
@@ -67,7 +67,7 @@ Before the UI says “current verified price”:
 
 ## Code catalogue migration — 2026-12-16
 
-The calculator now fails closed for unsupported optimization levers. Unverified legacy OpenAI, Anthropic and Google catalogue rows have cache and batch discounts disabled; their model prices remain illustrative and must not be described as current verified quotes. No batch discount is currently enabled in the application catalogue.
+The calculator now fails closed for unsupported optimization levers. Unverified legacy OpenAI, Anthropic and Google catalogue rows have cache and batch discounts disabled; their model prices remain illustrative and must not be described as current verified quotes. Batch discounts are enabled only for GPT-5.4 mini and GPT-5.2, at the documented Batch API rate; no other provider/model receives a batch discount.
 
 The following dated public rates are pinned as explicit scenario inputs (USD per 1M tokens):
 
