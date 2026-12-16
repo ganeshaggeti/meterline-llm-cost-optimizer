@@ -19,9 +19,10 @@ At the time this README was updated, both post-merge workflows were queued. Do n
 ## Screenshots and video
 
 - [Production browser evidence workflow/artifact](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275) — browser screenshots and a page-scroll recording; not a narrated end-to-end demo.
-- [Demo video production pack](DEMO_VIDEO_SCRIPT.md) — walkthrough narration, shot list, architecture animation and three disclosed fictional storyboards.
+- [Demo video production pack](DEMO_VIDEO_SCRIPT.md) — walkthrough narration, shot list, architecture animation and fictional storyboards.
+- [Generated scenario video asset manifest](public/demo-scenarios/ASSET_MANIFEST.md) — records three rendered 10-second, 720p animated fictional scenario clips (SaaS founder, engineering manager, platform engineer).
 
-The synthetic-actor storyboards are fictional scenarios, not customer reviews, interviews, quotations or endorsements. A finished narrated product video and permanent inline screenshots remain outstanding.
+The three rendered clips are animated motion graphics with persistent fictional-scenario disclosures; they are not real customer reviews, interviews, quotations or endorsements. The MP4 binaries were delivered as conversation attachments and are not yet committed to the repository. A narrated end-to-end product walkthrough and permanent inline screenshots remain outstanding.
 
 ## Implemented
 
