@@ -1,3 +1,5 @@
+> **Status:** This is an illustrative go-to-market hypothesis, not a validated strategy. No customer interviews, conversion tests or acquisition experiments are claimed as completed.
+
 # Go-to-market plan
 
 ## Initial customer and problem
