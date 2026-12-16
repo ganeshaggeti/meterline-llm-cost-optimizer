@@ -56,7 +56,7 @@ Lead capture is limited to five submissions/day per hashed client IP. Configure 
 
 ## Known limitations and evidence gaps
 
-- The static model catalogue is **not a current verified price list**. A first-party audit found catalogue drift and provider-specific pricing dimensions the current calculator cannot represent. See PRICING_SOURCES.md.
+- The static model catalogue is **not a complete live price list**. It includes dated public standard/batch/cache rates for selected SKUs and illustrative legacy rows for others. Cache writes, regional premiums, contract discounts and some context tiers are not modeled. See PRICING_SOURCES.md.
 - Model tiers are task-tag heuristics; no benchmark/evaluation harness or quality guarantee exists. See MODEL_TIERS.md.
 - AI intake does not identify each inferred field individually.
 - Price alerts compare local catalogue snapshots; they do not poll provider price feeds.
