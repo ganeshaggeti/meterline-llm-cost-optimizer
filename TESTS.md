@@ -1,61 +1,49 @@
 # Test plan and verification record
 
-## Automated checks
+## Commands
 
-The automated suite lives in `tests/` and runs with `npm test`.
+- Install: `npm install`
+- Lint: `npm run lint`
+- Type-check: `npm run typecheck`
+- Automated tests: `npm run test`
+- Production build: `npm run build`
 
-[GitHub Actions CI run #120](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49772906405) completed successfully on 2026-12-16. The `verify` job passed all of these steps:
+## Automated test files
 
-- `npm install`
-- `npm run typecheck`
-- `npm run test`
-- `npm run build`
+### `tests/cost-engine.test.ts` — 20 cost-engine cases
 
-## Cost engine coverage (20 automated cases)
+The suite covers positive baseline spend; non-negative savings when candidates cost more; request-volume scaling; multi-line aggregation; bounded and disjoint cache/batch shares; avoiding double-counting; up to three alternatives; annualization; task/quality filtering; missing eligible candidates; quality warnings; zero-token boundaries; request/token ceilings; separate committed-capacity savings; empty workloads; and explanations when the selected model remains selected. Refer to the test file for exact assertions.
 
-1. Positive baseline spend.
-2. Savings never negative when a candidate costs more.
-3. Spend scales with request volume.
-4. Multiple lines aggregate.
-5. Cache and batch shares are bounded and treated as disjoint request shares.
-6. Savings are not double-counted across lines.
-7. Up to three alternatives are returned.
-8. Annual savings equal monthly savings multiplied by twelve.
-9. Task and quality filters constrain candidate selection.
-10. Missing eligible candidates preserve the current model and require review.
-11. Cross-tier/provider recommendations surface a quality warning.
+### `tests/intake.test.ts` — 5 intake/schema cases
 
-## Intake validation coverage (5 automated cases)
+The suite covers valid workload data, unknown providers, provider/model mismatch, invalid cache/batch shares and zero requests. These are schema tests; they do not call the live OpenAI API.
 
-12. Valid workload data is accepted.
-13. Unknown providers are rejected.
-14. Model/provider mismatch is rejected.
-15. Invalid cache/batch shares are rejected.
-16. Zero requests are rejected.
-17. Zero monthly requests and zero token volumes remain finite.
-18. Workloads above documented request and token ceilings are rejected.
-19. Committed-capacity scenario savings are reported separately from core savings.
-20. Empty workload lists return zero, and cache/batch savings are explained even when the current model remains selected.
+## Latest previously verified CI
 
-## Manual end-to-end checks confirmed by the project owner
+The latest previously inspected successful CI run was [run #140](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49775772809), on commit `78904d947d748d7f67881b7a8f98d208e762cb50`. It passed the workflow as it existed at that commit. The CI workflow is now being expanded to include lint; the new lint-enabled run must pass before claiming the updated pipeline is green.
 
-- AI intake accepted a natural-language workload description and populated structured fields for review.
+The latest previously inspected successful production Lighthouse audit was [run #57](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49775772641). Earlier three-run mobile scores recorded Performance 90/99/99 (average 96), Accessibility 95/95/95, Best Practices 96/96/96 and SEO 100/100/100. These are prior results, not a claim that a new audit has run after current changes.
+
+## Manual checks reported by the project owner
+
+- AI intake returned structured workload fields for review.
 - Supabase schema and required RPC functions were installed.
-- Public report creation succeeded and the generated report URL displayed the report.
-- Lead capture succeeded and the Meterline confirmation email was received.
-- The latest Vercel production deployment showed Ready.
+- Public report creation succeeded and its URL displayed the report.
+- Lead capture succeeded and a confirmation email arrived.
+- A price-alert subscription was saved successfully.
+- The Vercel production deployment showed Ready.
 
-These are manual checks, not automated integration tests. They do not prove all error paths or concurrency conditions.
+These are owner-reported manual checks, not automated integration tests. Scheduled price-alert email delivery after a real catalogue change has not been verified.
 
-## Remaining operational checks
+## Remaining verification
 
-- Verify intake rejects oversized/empty descriptions and fails closed when Supabase controls are absent.
-- Verify the daily budget rejects a request that would exceed the UTC-day ceiling, including concurrent calls. The $5/day control is an application reservation ceiling, not a provider invoice limit.
-- Verify per-IP rate limits at their thresholds and under concurrent requests.
-- Check Open Graph/Twitter previews for a real public report URL.
-- Production screenshot/video capture workflow completed successfully; [download the screenshot and recording artifact](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275). This validates page load and capture, not every interactive flow.
-- Price-alert migration and `CRON_SECRET` were configured; a test subscription was saved. Scheduled notification delivery after a real catalogue change remains unverified.
-- Completed production Lighthouse mobile audits: the latest audit workflow [run #37](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49772906465) completed successfully. The earlier three-run audit recorded Performance 90, 99, 99 (average 96); Accessibility 95 on all runs; Best Practices 96 on all runs; SEO 100 on all runs. Subsequent audit workflow runs also completed successfully. [Latest workflow and downloadable reports](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49763943416).
-- Validate model rates, cache/batch eligibility and model availability against current official provider terms before using the calculator for real purchasing decisions.
+- Confirm the lint-enabled CI workflow passes.
+- Test intake failure, timeout and invalid-output fallback against deployed configuration.
+- Test daily budget ceilings and per-IP limits at thresholds, including concurrent requests.
+- Validate Open Graph/Twitter previews using a public report URL.
+- Verify provider prices, cache/batch terms and model availability against official current sources.
+- Run representative model-quality evaluations.
+- Capture a complete user-journey demo video.
+- Conduct and document three genuine 10–15 minute customer conversations with people who pay for or manage LLM API usage.
 
-Do not claim remaining operational checks have passed until they are actually executed.
+The $5/day intake control is an application-side reservation ceiling, not provider invoice reconciliation or a provider-enforced billing limit.
