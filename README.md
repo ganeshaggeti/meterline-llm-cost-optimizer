@@ -1,18 +1,47 @@
 # Meterline — LLM Cost Optimizer
 
-A Next.js and TypeScript prototype for estimating LLM workload costs and comparing simple routing, batch, cache and committed-capacity scenarios.
+A Next.js and TypeScript prototype for estimating LLM workload costs and comparing model routing, batch, cache and committed-capacity scenarios.
 
-> This is an assignment prototype, not a production billing product. Price assumptions are illustrative and need checking against provider terms. Model-tier matching is heuristic, not a quality guarantee.
+> This is an assignment prototype, not a production billing product. Prices are illustrative assumptions, not a live quote. Model-tier matching is heuristic, not a quality guarantee.
 
-## Current implementation status
+## Live demo
 
-- Workload editor with multiple workload lines.
+https://meterline-llm-cost-optimizer-lilac.vercel.app/
+
+The user-visible Next.js app has been deployed to Vercel and the homepage was confirmed to load. The build was accepted by Vercel after resolving TypeScript and Next.js lint errors. This does not mean every optional backend integration has been configured or end-to-end tested.
+
+## Implemented in the repository
+
+- Multiple workload lines with provider, model, volume, token, task, quality, cache-share and batch-share inputs.
 - Browser-local workload persistence.
-- Initial deterministic cost engine and model catalogue.
-- Optional server-side AI intake with Zod validation and manual-entry fallback.
-- Initial unit tests and documentation.
+- Deterministic cost calculator with model alternatives and illustrative routing/cache/batch/committed-capacity assumptions.
+- Optional server-side AI intake with Zod schema validation and manual-entry fallback.
+- Server API route for public report persistence using Supabase.
+- Server API route for lead persistence and optional transactional email using Supabase and Resend.
+- Initial Vitest cases, CI workflow and technical/business documentation.
 
-Not implemented yet: persistent public reports, transactional lead capture, Supabase integration, durable cross-instance rate limiting, verified $5/day LLM spend cap, production-ready pricing verification, and report sharing. Do not treat these as completed features.
+## Backend setup required
+
+The app's optional integrations require server environment variables and database setup. Until these are configured, manual workload entry and local calculations remain usable, while AI intake, public report creation and lead capture may return a configuration message.
+
+1. Create a Supabase project and run `supabase/schema.sql` in its SQL Editor.
+2. Add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel Project Settings → Environment Variables. Never expose the service-role key with a `NEXT_PUBLIC_` prefix.
+3. For AI intake, add `OPENAI_API_KEY`; optionally set `OPENAI_INTAKE_MODEL`.
+4. For confirmation email, add `RESEND_API_KEY` and a verified `LEAD_FROM_EMAIL` sender.
+5. Redeploy after changing environment variables.
+
+Never commit or paste secrets into GitHub issues, source files or chat.
+
+## Known limitations — do not describe these as complete
+
+- Model prices are illustrative and are not live-verified against every provider's current terms.
+- Model quality tiers are task-tag heuristics; there is no benchmark/evaluation harness or quality guarantee.
+- AI intake fields are not yet individually marked as inferred in the editor.
+- Intake and lead rate limits currently use in-memory maps; they are not durable across serverless instances.
+- A verified hard $5/day LLM spend cap has not been implemented.
+- Lead capture and report sharing require Supabase configuration; email requires Resend configuration.
+- No price-alert subscription workflow is implemented.
+- Dynamic report-specific social preview metadata still needs end-to-end verification.
 
 ## Run locally
 
@@ -34,11 +63,7 @@ npm test
 npm run build
 ```
 
-These commands must be run before claiming the project passes. No local build/test result is asserted by this README.
-
-## Environment
-
-See `.env.example`. AI intake is optional; without an OpenAI API key, use manual entry. Keep all secrets server-side and never commit real credentials.
+The Vercel production build passed after the latest fixes. Local Vitest and typecheck results have not yet been independently run in this working session; do not claim they pass without running them.
 
 ## Key decisions
 
@@ -46,15 +71,11 @@ See `.env.example`. AI intake is optional; without an OpenAI API key, use manual
 2. Cost calculations are deterministic; the LLM only proposes structured intake fields.
 3. Manual entry works without an AI key.
 4. Batch and cache shares are treated as disjoint to avoid double counting.
-5. Assumptions and known limitations are documented instead of presenting estimates as guaranteed savings.
-
-## Deployment
-
-Deployment is not yet configured or verified. Before production, implement persistent lead/report storage, transactional email, shared rate limiting, spend cap enforcement, pricing verification, privacy controls and security headers.
+5. Assumptions and known limitations are disclosed instead of presenting estimates as guaranteed savings.
 
 ## Screenshots and demo
 
-Add three genuine screenshots and a short demo recording after running the app. Do not add mock screenshots or claim a live deployment that has not been tested.
+Add three genuine screenshots and a short demo recording after testing the live app's main flows. Do not add mock screenshots or claim untested flows work.
 
 ## Assignment disclosures
 
