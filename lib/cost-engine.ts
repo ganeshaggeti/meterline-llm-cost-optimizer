@@ -72,11 +72,14 @@ export function calculate(lines: WorkloadLine[]) {
       ? { strategy: 'split' as const, smallModel: splitCandidate.model.name, smallShare: 0.5, monthly: splitCandidate.monthly }
       : { strategy: 'single-model' as const, smallModel: null, smallShare: 0, monthly: best.monthly };
     const savings = Math.max(0, currentCost - best.monthly);
-    const noLeverCost = cost(line, best.model, false, false);
-    const cacheOnlyCost = cost(line, best.model, false, true);
-    const modelSaving = Math.max(0, currentCost - noLeverCost);
-    const cacheSaving = Math.max(0, noLeverCost - cacheOnlyCost);
-    const batchSaving = Math.max(0, cacheOnlyCost - best.monthly);
+    // Each chart bar is an independent what-if against the current baseline,
+    // not an additive allocation of the combined recommendation's savings.
+    const bestModelWithoutLevers = cost(line, best.model, false, false);
+    const currentWithCache = cost(line, current, false, true);
+    const currentWithBatch = cost(line, current, true, false);
+    const modelSaving = Math.max(0, currentCost - bestModelWithoutLevers);
+    const cacheSaving = Math.max(0, currentCost - currentWithCache);
+    const batchSaving = Math.max(0, currentCost - currentWithBatch);
     modelRoutingSavings += modelSaving;
     cacheSavings += cacheSaving;
     batchSavings += batchSaving;
