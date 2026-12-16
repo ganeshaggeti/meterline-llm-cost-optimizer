@@ -6,18 +6,18 @@ Meterline is a Next.js and TypeScript prototype that estimates LLM workload spen
 
 ## Screenshots and demo evidence
 
-The production browser-capture workflow stores desktop and mobile screenshots plus a browser recording as a downloadable GitHub Actions artifact. The recording currently demonstrates page scrolling, not a complete end-to-end user journey; a narrated demo video and inline, permanently hosted screenshots are still outstanding.
+The production browser-capture workflow stores desktop and mobile screenshots plus a browser recording as a downloadable GitHub Actions artifact. The recording demonstrates page scrolling, not a complete end-to-end user journey. A narrated demo video and inline, permanently hosted screenshots remain outstanding.
 
 - [Production browser evidence workflow and artifact](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49764758275)
-- [Demo video production script and shot list](DEMO_VIDEO_SCRIPT.md)
-- [Latest CI run #154 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49779260741)
-- [Latest Lighthouse audit #71 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49779260812)
+- [Demo video production pack](DEMO_VIDEO_SCRIPT.md)
+- [Latest CI run #171 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49812877484)
+- [Latest Lighthouse audit #88 — passed](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49812877344)
 
 ## Implemented
 
 - Multiple workload lines with provider, model, volume, token, task, quality, cache-share and batch-share inputs.
 - Browser-local workload persistence.
-- Deterministic cost calculator with eligible model alternatives, explanations and savings-lever chart.
+- Deterministic cost calculator with eligible model alternatives, explanations and independent model-routing, cache and batch what-if comparisons.
 - Separate 50/50 split-routing scenario for eligible cheapest-that-works workloads; it is not silently added to the main optimized estimate.
 - Optional server-side AI intake with Zod validation, bounded requests and manual-entry fallback.
 - Public reports persisted through Supabase; the server validates workload lines and recalculates results.
@@ -28,7 +28,7 @@ The production browser-capture workflow stores desktop and mobile screenshots pl
 
 ## Verification status
 
-On commit `aac2b1c540a2456f9757e5dfdbc12815b145e1dd`, both [CI #154](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49779260741) and [Lighthouse #71](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49779260812) completed successfully. CI runs lint, TypeScript type-checking, Vitest and the Next.js production build. The Lighthouse workflow completed successfully; refer to the workflow artifact for its measured report rather than assuming the historical score is unchanged.
+On commit `1735212a975f2f3555de301e98d0a8228861817f`, both [CI #171](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49812877484) and [Lighthouse #88](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49812877344) completed successfully. CI runs dependency installation, lint, TypeScript type-checking, Vitest and the Next.js production build. The Lighthouse workflow completed successfully; consult its report artifact for exact measured scores.
 
 Manual checks reported by the project owner: AI intake returned editable structured fields; public report creation and display succeeded; lead capture succeeded and a confirmation email arrived; the Vercel production deployment showed Ready. These are owner-reported checks, not automated integration tests.
 
@@ -87,7 +87,7 @@ npm run build
 1. Next.js App Router keeps UI and server-side intake in one TypeScript codebase.
 2. Cost calculations are deterministic; the LLM only proposes structured intake fields.
 3. Manual entry works without an AI key.
-4. Cache and batch request shares are treated as disjoint to avoid double counting; split routing and committed-capacity are separate scenarios.
+4. Cache and batch request shares are treated as disjoint; lever bars are independent what-if comparisons and must not be summed. Split routing and committed-capacity are separate scenarios.
 5. Assumptions and limitations are disclosed instead of presenting estimates as guaranteed savings.
 
 ## Submission documents
