@@ -42,6 +42,9 @@ function candidates(line: WorkloadLine) {
 }
 
 export function calculate(lines: WorkloadLine[]) {
+  let modelRoutingSavings = 0;
+  let cacheSavings = 0;
+  let batchSavings = 0;
   const results: LineResult[] = lines.map(line => {
     const { current, eligible } = candidates(line);
     // Baseline deliberately excludes cache and batch so the levers are measured
@@ -69,6 +72,14 @@ export function calculate(lines: WorkloadLine[]) {
       ? { strategy: 'split' as const, smallModel: splitCandidate.model.name, smallShare: 0.5, monthly: splitCandidate.monthly }
       : { strategy: 'single-model' as const, smallModel: null, smallShare: 0, monthly: best.monthly };
     const savings = Math.max(0, currentCost - best.monthly);
+    const noLeverCost = cost(line, best.model, false, false);
+    const cacheOnlyCost = cost(line, best.model, false, true);
+    const modelSaving = Math.max(0, currentCost - noLeverCost);
+    const cacheSaving = Math.max(0, noLeverCost - cacheOnlyCost);
+    const batchSaving = Math.max(0, cacheOnlyCost - best.monthly);
+    modelRoutingSavings += modelSaving;
+    cacheSavings += cacheSaving;
+    batchSavings += batchSaving;
     const reason = !eligible.length
       ? 'No catalogue model matches this task and quality requirement. Keeping the selected model; review provider options manually.'
       : best.model.id === current.id && savings > 0
@@ -117,7 +128,9 @@ export function calculate(lines: WorkloadLine[]) {
     annualSavingsWithMeterline: savingsWithMeterline * 12,
     lines: results,
     levers: {
-      modelAndRouting: savings,
+      modelRouting: modelRoutingSavings,
+      cache: cacheSavings,
+      batch: batchSavings,
       committedCapacity: Math.max(0, optimized - withMeterline)
     }
   };
