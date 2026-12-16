@@ -51,10 +51,14 @@ export function calculate(lines: WorkloadLine[]) {
       .map(model => ({ model, monthly: cost(line, model, true, true) }))
       .sort((a, b) => a.monthly - b.monthly);
     const cheapest = ranked[0];
-    // Split routing is an explicit 50/50 scenario for "cheapest that works":
-    // half of requests go to an eligible small model; the rest stay on the
-    // user's selected model. It is a modeled hypothesis, not a quality claim.
-    const small = line.quality === 'cheapest that works'
+    // Keep the single-model recommendation separate from a comparable split
+    // scenario. The split estimate is shown as an alternative, not silently
+    // substituted for the selected recommendation.
+    const cheapest = ranked[0];
+    const best = cheapest && cheapest.monthly < currentCost
+      ? cheapest
+      : { model: current, monthly: currentCost };
+    const splitCandidate = line.quality === 'cheapest that works'
       ? eligible.filter(model => model.tier === 'small' && model.id !== current.id)
           .map(model => ({ model, monthly:
             cost({ ...line, requestsPerMonth: Math.floor(line.requestsPerMonth / 2) }, model, true, true) +
@@ -62,18 +66,11 @@ export function calculate(lines: WorkloadLine[]) {
           }))
           .sort((a, b) => a.monthly - b.monthly)[0]
       : undefined;
-    const split = small && small.monthly < currentCost ? small : undefined;
-    // Compare single-model optimization with the explicit split scenario.
-    const single = cheapest && cheapest.monthly < currentCost ? cheapest : undefined;
-    const selected = split && (!single || split.monthly < single.monthly)
-      ? { model: current, monthly: split.monthly, splitModel: split.model, splitShare: 0.5 }
-      : single ? { ...single, splitModel: undefined, splitShare: 0 } :
-        { model: current, monthly: currentCost, splitModel: undefined, splitShare: 0 };
-    const best = selected;
+    const routing = splitCandidate
+      ? { strategy: 'split' as const, smallModel: splitCandidate.model.name, smallShare: 0.5, monthly: splitCandidate.monthly }
+      : { strategy: 'single-model' as const, smallModel: null, smallShare: 0, monthly: best.monthly };
     const savings = Math.max(0, currentCost - best.monthly);
-    const reason = best.splitModel
-      ? `Split routing scenario: send 50% of requests to ${best.splitModel.name} and keep 50% on ${current.name}. Validate quality and latency before production use.`
-      : !eligible.length
+    const reason = !eligible.length
       ? 'No catalogue model matches this task and quality requirement. Keeping the selected model; review provider options manually.'
       : best.model.id === current.id && savings > 0
         ? 'Keep the selected model. The modeled reduction comes from the cache or batch opportunity shares, not from switching models.'
@@ -100,7 +97,7 @@ export function calculate(lines: WorkloadLine[]) {
       reason,
       qualityWarning,
       options: ranked.slice(0, 3).map(item => ({ name: item.model.name, monthly: item.monthly })),
-      routing: { strategy: best.splitModel ? 'split' as const : 'single-model' as const, smallModel: best.splitModel?.name ?? null, smallShare: best.splitShare, monthly: best.monthly }
+      routing
     };
   });
 
