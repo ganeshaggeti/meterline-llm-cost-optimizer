@@ -18,16 +18,23 @@ function candidates(line:WorkloadLine){
  const current=modelById(line.modelId);
  const allowed=MODELS.filter(m=>m.tasks.includes(line.task));
  const eligible=allowed.filter(m=>line.quality==='must stay frontier'?m.tier==='frontier':line.quality==='good enough is fine'?m.tier!=='small':true);
- return {current,eligible:eligible.length?eligible:allowed};
+ // Never silently violate the user's quality constraint. If the catalogue has no
+ // matching candidate, retain the selected model and explain the limitation.
+ return {current,eligible,hasEligible:eligible.length>0};
 }
 export function calculate(lines:WorkloadLine[]){
  const results:LineResult[]=lines.map(line=>{
-  const {current,eligible}=candidates(line);
+  const {current,eligible,hasEligible}=candidates(line);
   const currentCost=cost(line,current,false,false);
-  const ranked=eligible.map(m=>({model:m,monthly:cost(line,m,true,true)})).sort((a,b)=>a.monthly-b.monthly);
+  const ranked=(hasEligible?eligible:[current]).map(m=>({model:m,monthly:cost(line,m,true,true)})).sort((a,b)=>a.monthly-b.monthly);
   const best=ranked[0]??{model:current,monthly:currentCost};
   const savings=Math.max(0,currentCost-best.monthly);
-  return {id:line.id,currentModel:current.name,recommendedModel:best.model.name,current:currentCost,optimized:best.monthly,savings,reason:best.model.id===current.id?'Keep current model; apply eligible caching and batch discounts.':`Route this workload to ${best.model.name}; it fits the selected quality tier and has a lower estimated unit cost.`,options:ranked.slice(0,3).map(x=>({name:x.model.name,monthly:x.monthly}))};
+  const reason=!hasEligible
+   ? 'No catalogue model matches this task and quality requirement. Keeping the selected model; review provider options and quality constraints manually.'
+   : best.model.id===current.id
+    ? 'Keep current model; apply eligible caching and batch discounts.'
+    : `Route this workload to ${best.model.name}; it matches the selected task and quality tier in this heuristic catalogue.`;
+  return {id:line.id,currentModel:current.name,recommendedModel:best.model.name,current:currentCost,optimized:best.monthly,savings,reason,options:ranked.slice(0,3).map(x=>({name:x.model.name,monthly:x.monthly}))};
  });
  const current=results.reduce((s,r)=>s+r.current,0),optimized=results.reduce((s,r)=>s+r.optimized,0);
  const capacityEligible=optimized>0?optimized*.8:0;
