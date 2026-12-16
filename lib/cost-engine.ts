@@ -6,7 +6,7 @@ const cost=(line:WorkloadLine,model:typeof MODELS[number],useBatch:boolean,useCa
  const output=line.requestsPerMonth*line.outputTokens/1_000_000;
  const cacheShare=useCache&&model.cacheSupported?line.repeatedPrefixShare:0;
  const batchShare=useBatch?line.batchableShare:0;
- // Disjoint request shares: apply batch to its share, cache to non-batch share only.
+ // Batch and cache are disjoint request shares; cache applies only outside batch.
  const normalShare=1-batchShare;
  const regularInput=input*normalShare*(1-cacheShare)*model.input;
  const cachedInput=input*normalShare*cacheShare*model.cachedInput;
@@ -18,21 +18,25 @@ function candidates(line:WorkloadLine){
  const current=modelById(line.modelId);
  const allowed=MODELS.filter(m=>m.tasks.includes(line.task));
  const eligible=allowed.filter(m=>line.quality==='must stay frontier'?m.tier==='frontier':line.quality==='good enough is fine'?m.tier!=='small':true);
- // Never silently violate the user's quality constraint. If the catalogue has no
- // matching candidate, retain the selected model and explain the limitation.
- return {current,eligible,hasEligible:eligible.length>0};
+ return {current,eligible};
 }
 export function calculate(lines:WorkloadLine[]){
  const results:LineResult[]=lines.map(line=>{
-  const {current,eligible,hasEligible}=candidates(line);
+  const {current,eligible}=candidates(line);
   const currentCost=cost(line,current,false,false);
-  const ranked=(hasEligible?eligible:[current]).map(m=>({model:m,monthly:cost(line,m,true,true)})).sort((a,b)=>a.monthly-b.monthly);
-  const best=ranked[0]??{model:current,monthly:currentCost};
+  const ranked=eligible.map(m=>({model:m,monthly:cost(line,m,true,true)})).sort((a,b)=>a.monthly-b.monthly);
+  const cheapest=ranked[0];
+  // Only label a scenario as optimized when it does not increase spend.
+  // If no eligible alternative is cheaper, retain the baseline rather than
+  // reporting a more expensive quality-tier upgrade as a saving.
+  const best=cheapest&&cheapest.monthly<currentCost
+   ? cheapest
+   : {model:current,monthly:currentCost};
   const savings=Math.max(0,currentCost-best.monthly);
-  const reason=!hasEligible
-   ? 'No catalogue model matches this task and quality requirement. Keeping the selected model; review provider options and quality constraints manually.'
+  const reason=!eligible.length
+   ? 'No catalogue model matches this task and quality requirement. Keeping the selected model; review provider options manually.'
    : best.model.id===current.id
-    ? 'Keep current model; apply eligible caching and batch discounts.'
+    ? 'No cheaper eligible model was found. Keep the selected model; no model-routing savings are assumed.'
     : `Route this workload to ${best.model.name}; it matches the selected task and quality tier in this heuristic catalogue.`;
   return {id:line.id,currentModel:current.name,recommendedModel:best.model.name,current:currentCost,optimized:best.monthly,savings,reason,options:ranked.slice(0,3).map(x=>({name:x.model.name,monthly:x.monthly}))};
  });
