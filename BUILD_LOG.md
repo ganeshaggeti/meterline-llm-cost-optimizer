@@ -27,3 +27,8 @@ Keep this log truthful. Do not backdate entries or claim tests passed unless act
 
 ## YYYY-MM-DD — Final verification
 - Record actual test results, deployed URL and unresolved issues.
+
+## 2026-12-16 — Validation and catalogue consistency
+- Work completed: corrected the initial workload model ID, aligned MODEL_TIERS.md with the current catalogue, added model/provider consistency validation, added a valid model fallback for stale IDs, and capped AI intake output tokens.
+- Decisions: keep the pricing catalogue explicitly illustrative; do not claim a live price feed or quality equivalence.
+- Blockers: local dependency install, typecheck, tests and production build have not yet been run; durable daily AI spend cap and production rate limiting remain incomplete.
