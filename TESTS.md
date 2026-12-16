@@ -49,7 +49,7 @@ These are manual checks, not automated integration tests. They do not prove all 
 - Verify the daily budget rejects a request that would exceed the UTC-day ceiling, including concurrent calls. The $5/day control is an application reservation ceiling, not a provider invoice limit.
 - Verify per-IP rate limits at their thresholds and under concurrent requests.
 - Check Open Graph/Twitter previews for a real public report URL.
-- Run Lighthouse on the deployed production URL and record actual mobile performance, accessibility and best-practices scores.
+- Completed production Lighthouse mobile audit (three runs): Performance 90, 99, 99 (average 96); Accessibility 95 on all runs; Best Practices 96 on all runs; SEO 100 on all runs. [Workflow and downloadable reports](https://github.com/ganeshaggeti/meterline-llm-cost-optimizer/actions/runs/49762906618).
 - Validate model rates, cache/batch eligibility and model availability against current official provider terms before using the calculator for real purchasing decisions.
 
 Do not claim remaining operational checks have passed until they are actually executed.
