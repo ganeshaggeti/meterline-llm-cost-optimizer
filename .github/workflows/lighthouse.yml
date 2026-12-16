@@ -1,0 +1,24 @@
+name: Lighthouse audit
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Lighthouse against production
+        run: |
+          npx --yes @lhci/cli@0.14.x autorun \
+            --collect.url=https://meterline-llm-cost-optimizer-lilac.vercel.app/ \
+            --collect.numberOfRuns=3 \
+            --upload.target=filesystem \
+            --upload.outputDir=./lighthouse-reports
+      - name: Upload Lighthouse reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: ./lighthouse-reports
+          if-no-files-found: error
